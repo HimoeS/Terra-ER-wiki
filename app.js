@@ -31,30 +31,79 @@ if (mobileToggle && sidebar) {
   mobileToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
 }
 
-// Active nav highlight on click + scroll
 const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+// Hash-based tab routing: #overview shows ONLY Introduction + Roadmap;
+// clicking any Mechanics link opens that dedicated view cleanly.
+const searchInput = document.getElementById("wikiSearch");
+const sections = Array.from(document.querySelectorAll(".wiki-section"));
+const mermaidRendered = { done: false };
+
+function renderDiagramsIfNeeded() {
+  if (mermaidRendered.done || !window.mermaid) return;
+  const diagramsSection = document.getElementById("diagrams");
+  if (!diagramsSection || !diagramsSection.classList.contains("active-view")) return;
+  mermaidRendered.done = true;
+  window.mermaid.run({ querySelector: "#diagrams .mermaid" });
+}
+
+function showRoute(rawHash) {
+  const hash = (rawHash || "#overview").replace(/^#/, "");
+  const isHome = !hash || hash === "overview" || hash === "roadmap";
+
+  sections.forEach((sec) => {
+    sec.classList.remove("hidden");
+    if (isHome) {
+      sec.classList.toggle("active-view", sec.id === "overview" || sec.id === "roadmap");
+    } else {
+      sec.classList.toggle("active-view", sec.id === hash);
+    }
+  });
+
+  navLinks.forEach((l) => {
+    const target = l.getAttribute("href");
+    l.classList.toggle("active", target === (hash ? `#${hash}` : "#overview"));
+  });
+
+  if (hash === "roadmap") {
+    const el = document.getElementById("roadmap");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  renderDiagramsIfNeeded();
+}
+
 navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.forEach((l) => l.classList.remove("active"));
-    link.classList.add("active");
-    if (sidebar) sidebar.classList.remove("open");
+  link.addEventListener("click", (e) => {
+    const href = link.getAttribute("href");
+    if (href && href.startsWith("#")) {
+      e.preventDefault();
+      if (searchInput) searchInput.value = "";
+      history.replaceState(null, "", href);
+      showRoute(href);
+      if (sidebar) sidebar.classList.remove("open");
+    }
   });
 });
 
-// Live search filter across wiki sections
-const searchInput = document.getElementById("wikiSearch");
-const sections = Array.from(document.querySelectorAll(".wiki-section"));
+window.addEventListener("hashchange", () => showRoute(window.location.hash));
+
+// Live search filter across all wiki sections
 if (searchInput) {
   searchInput.addEventListener("input", () => {
     const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      showRoute(window.location.hash);
+      return;
+    }
     sections.forEach((sec) => {
-      if (!q) {
-        sec.classList.remove("hidden");
-        return;
-      }
       const hay = ((sec.dataset.keywords || "") + " " + sec.textContent).toLowerCase();
-      sec.classList.toggle("hidden", !hay.includes(q));
+      const match = hay.includes(q);
+      sec.classList.toggle("active-view", match);
+      sec.classList.toggle("hidden", !match);
     });
+    renderDiagramsIfNeeded();
   });
 }
 
@@ -137,10 +186,10 @@ if (wetToggle && resistSelect) {
   updateElements();
 }
 
-// Render Mermaid mechanics diagrams in matching dark-fantasy palette
+// Render Mermaid mechanics diagrams in matching dark-fantasy palette (lazy on tab open)
 if (window.mermaid) {
   window.mermaid.initialize({
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "dark",
     securityLevel: "loose",
     flowchart: { curve: "basis", htmlLabels: true, nodeSpacing: 36, rankSpacing: 44 },
@@ -165,3 +214,6 @@ if (window.mermaid) {
     }
   });
 }
+
+// Initial route on page load
+showRoute(window.location.hash);
