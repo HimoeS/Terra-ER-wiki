@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TerraER Wiki — Elden Ring Expansion Mod for Terraria</title>
-  <meta name="description" content="Official wiki for TerraER — a standalone Elden Ring-themed expansion mod for Terraria (tModLoader 1.4.4+ / .NET 8)." />
+  <meta name="description" content="Official wiki for TerraER — a standalone Elden Ring-themed expansion mod for Terraria." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
       <div class="brand-mark" aria-hidden="true"></div>
       <div>
         <div class="brand-title">TerraER</div>
-        <div class="brand-sub">tModLoader 1.4.4+ Wiki</div>
+        <div class="brand-sub">Terraria Expansion Wiki</div>
       </div>
     </div>
 
@@ -29,59 +29,59 @@
     <nav class="nav" id="sideNav">
       <div class="nav-group">Overview</div>
       <a href="#overview" class="nav-link active">Introduction & Pillars</a>
-      <a href="#roadmap" class="nav-link">Roadmap</a>
+      <a href="#roadmap" class="nav-link">Planned Content</a>
 
       <div class="nav-group">Combat & Builds</div>
-      <a href="#combat" class="nav-link">Dodge, MP & Stance</a>
+      <a href="#combat" class="nav-link">Dodge, Mana & Stance</a>
       <a href="#stats" class="nav-link">5 Stats & Calculator</a>
       <a href="#status" class="nav-link">5 Status Effects</a>
-      <a href="#elements" class="nav-link">5 Elements (ERElement)</a>
+      <a href="#elements" class="nav-link">5 Elements</a>
 
       <div class="nav-group">World & Progression</div>
-      <a href="#world" class="nav-link">Large World & Graces</a>
+      <a href="#world" class="nav-link">World & Sites of Grace</a>
       <a href="#acts" class="nav-link">Act 1–3 Progression</a>
-      <a href="#multiplayer" class="nav-link">Multiplayer Architecture</a>
+      <a href="#multiplayer" class="nav-link">Co-op / Multiplayer</a>
     </nav>
 
     <div class="sidebar-footer">
-      <span>Build v0.1 · ADR-001 → ADR-012</span>
-      <span>Standalone · Large · Crimson</span>
+      <span>Standalone Expansion Mod</span>
+      <span>Large World · Crimson</span>
     </div>
   </aside>
 
   <main class="content">
     <!-- OVERVIEW -->
     <section id="overview" class="wiki-section hero" data-keywords="terraer intro overview standalone elden ring terraria expansion">
-      <div class="eyebrow">Standalone Expansion Mod · tModLoader 1.4.4+</div>
+      <div class="eyebrow">Standalone Terraria Expansion Mod</div>
       <h1>TerraER</h1>
       <p class="lead">
-        A standalone expansion mod combining <strong>80–100% of Terraria's core sandbox freedom</strong> with
+        A standalone expansion combining <strong>Terraria's core sandbox freedom</strong> with
         <strong>i-frame Dodge Rolls, Stance Breaks, 5-stat build scaling, Sites of Grace, 5 Status Effects</strong>,
         and <strong>Elden Ring</strong> bosses and biomes.
       </p>
       <div class="meta-strip">
         <div class="meta-item"><span class="meta-label">World Size</span><strong>Large (8400×2400)</strong></div>
         <div class="meta-item"><span class="meta-label">Evil Biome</span><strong>Crimson → Scarlet Rot</strong></div>
-        <div class="meta-item"><span class="meta-label">Platform</span><strong>.NET 8.0 · C# 12</strong></div>
-        <div class="meta-item"><span class="meta-label">Status</span><strong class="gold">Milestone 0 (M0.3)</strong></div>
+        <div class="meta-item"><span class="meta-label">Playstyle</span><strong>Singleplayer & Co-op</strong></div>
+        <div class="meta-item"><span class="meta-label">Status</span><strong class="gold">In Development</strong></div>
       </div>
 
       <div class="pillar-grid">
         <article class="card">
           <h3>5 Damage Stats Only</h3>
-          <p>No Vigor, Mind, or Endurance. Keeps Terraria's classic Life/Mana Crystal loop intact; invest purely in <code>STR / DEX / INT / FAI / ARC</code>.</p>
+          <p>No Vigor, Mind, or Endurance. Keeps Terraria's classic Life/Mana Crystal progression intact; invest purely in <code>STR / DEX / INT / FAI / ARC</code>.</p>
         </article>
         <article class="card">
           <h3>No Stamina Bar</h3>
-          <p>Preserves Terraria's snappy mobility, adding a <code>20-tick</code> Dodge Roll with <code>16 ticks</code> of i-frames that suppresses contact damage.</p>
+          <p>Preserves Terraria's snappy mobility, adding a <code>20-tick</code> Dodge Roll with <code>16 ticks</code> of invulnerability that passes right through contact damage.</p>
         </article>
         <article class="card">
           <h3>Mana-on-Hit in Boss Fights</h3>
-          <p>Natural Mana regen is disabled within Boss range (<code>160 tiles</code>). Recover MP via weapon hits paired with the Flask of Cerulean Tears.</p>
+          <p>Natural Mana regen is disabled while near a Boss (<code>160 tiles</code>). Recover MP by landing weapon hits paired with the Flask of Cerulean Tears.</p>
         </article>
         <article class="card">
-          <h3>Multiplayer-Ready from Day One</h3>
-          <p>Player state lives in <code>ModPlayer</code>; world flags, Stance, Status buildup, and Rune grants are strictly Server-authoritative.</p>
+          <h3>Fair Co-op Rules</h3>
+          <p>Built from the ground up for both solo play and multiplayer — shared boss poise, synchronized status effects, and fair Rune rewards.</p>
         </article>
       </div>
     </section>
@@ -89,28 +89,28 @@
     <!-- COMBAT -->
     <section id="combat" class="wiki-section" data-keywords="combat dodge iframe stance break crit hitstop mana on hit flask ranged summon">
       <h2>Combat: Dodge, Mana-on-Hit & Stance Break</h2>
-      <p class="section-desc">Locked constants from <code>FORMULAS_AND_BALANCE.md</code> and <code>ERFormulas.cs</code>.</p>
+      <p class="section-desc">Core combat numbers tuned at 60 ticks per second.</p>
 
       <div class="card-grid cols-3">
         <div class="card">
-          <div class="card-kicker">Dodge Roll · ADR-003</div>
+          <div class="card-kicker">Dodge Roll</div>
           <div class="big-num">16 / 20 <span class="unit">ticks</span></div>
-          <p>Invulnerability window (<code>IsInIFrames &rArr; DodgeTimer &gt; 4</code>) ignores projectiles and contact damage. Base cooldown <code>54t</code>, reduced up to <code>20%</code> by DEX (min <code>43t</code>).</p>
+          <p>The first <code>16 ticks</code> (0.27s) grant full immunity to both projectiles and contact damage. Base cooldown is <code>54t</code> (0.90s), reduced up to <code>20%</code> by DEX (min <code>43t</code>).</p>
         </div>
         <div class="card">
-          <div class="card-kicker">Mana-on-Hit · ADR-008</div>
+          <div class="card-kicker">Mana-on-Hit</div>
           <div class="big-num">25 / 14 <span class="unit">MP/s</span></div>
-          <p>Enforced via a <code>60-tick</code> sliding window: <code>25 MP/s</code> for True Melee and <code>14 MP/s</code> for Ranged/Projectiles. Staves and seals include a zero-cost basic attack that restores MP.</p>
+          <p>Capped over a sliding 1-second window: <code>25 MP/s</code> for True Melee and <code>14 MP/s</code> for Ranged/Projectiles. Staves and seals include a zero-cost basic attack that restores MP.</p>
         </div>
         <div class="card">
-          <div class="card-kicker">Stance Break · ADR-010</div>
+          <div class="card-kicker">Stance Break</div>
           <div class="big-num">2.2× <span class="unit">Crit</span></div>
-          <p>Broken bosses stagger for <code>150t</code> (2.5s). The next melee hit consumes Stagger once on the Server (replaces vanilla crit to prevent stacking) with <code>5t</code> client-only hitstop.</p>
+          <p>Broken bosses stagger for <code>2.5s</code>. The next melee hit consumes the stagger once for a <code>2.2×</code> critical strike (replaces vanilla crit) with a punchy hitstop feel.</p>
         </div>
       </div>
 
       <div class="card formula-box" style="margin-top: 16px;">
-        <h3>Ranged & Summon Boss Balance (ADR-009)</h3>
+        <h3>Ranged & Summon Boss Balance</h3>
         <div class="range-demo">
           <label for="distanceSlider">Distance to Boss: <strong id="distanceVal">30</strong> tiles</label>
           <input type="range" id="distanceSlider" min="5" max="100" value="30" />
@@ -125,13 +125,13 @@
         <div class="table-wrap" style="margin-top: 14px;">
           <table>
             <thead>
-              <tr><th>System</th><th>Boss Fight Rule</th><th>Modifier</th></tr>
+              <tr><th>System</th><th>Boss Fight Rule</th><th>Effect</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Vanilla Minions</strong></td><td>Passive &gt; 5s without direct player hits</td><td class="mono crimson">55%</td></tr>
-              <tr><td><strong>Vanilla Minions</strong></td><td>Active hit or Whip strike within last 5s</td><td class="mono glint">110%</td></tr>
-              <tr><td><strong>Crimson / Cerulean Flask</strong></td><td>0.5s slow sip · dedicated 4s cooldown</td><td class="mono gold">No Potion/Mana Sickness</td></tr>
-              <tr><td><strong>Vanilla Mana Potion</strong></td><td>Used within Boss radius (160 tiles)</td><td class="mono crimson">Mana Sickness -50% DMG</td></tr>
+              <tr><td><strong>Vanilla Minions</strong></td><td>Passive &gt; 5s without direct player hits</td><td class="mono crimson">55% damage</td></tr>
+              <tr><td><strong>Vanilla Minions</strong></td><td>Active hit or Whip strike within last 5s</td><td class="mono glint">110% damage</td></tr>
+              <tr><td><strong>Crimson / Cerulean Flask</strong></td><td>0.5s slowed sip · dedicated 4s cooldown</td><td class="mono gold">No Potion / Mana Sickness</td></tr>
+              <tr><td><strong>Vanilla Mana Potion</strong></td><td>Used within Boss radius (160 tiles)</td><td class="mono crimson">Mana Sickness (-50% DMG)</td></tr>
             </tbody>
           </table>
         </div>
@@ -141,7 +141,7 @@
     <!-- STATS CALCULATOR -->
     <section id="stats" class="wiki-section" data-keywords="stats str dex int fai arc soft cap scaling calculator rune level">
       <h2>5 Build Stats & Scaling / Rune Calculator</h2>
-      <p class="section-desc">Soft-cap curve synced directly with <code>ERFormulas.StatCurve(stat)</code>: Soft Cap 1 at <strong>40</strong> (60%), Soft Cap 2 at <strong>60</strong> (85%), Hard Cap at <strong>99</strong> (100%).</p>
+      <p class="section-desc">Soft-cap curve: rapid growth up to <strong>40</strong> (60% power), moderate growth to <strong>60</strong> (85%), diminishing returns to the Hard Cap at <strong>99</strong> (100%).</p>
 
       <div class="calc-grid">
         <div class="card">
@@ -167,7 +167,7 @@
           </div>
           <div class="result-grid">
             <div class="result-box">
-              <span class="meta-label">StatCurve</span>
+              <span class="meta-label">Scaling Factor</span>
               <strong class="mono gold" id="curveOut">0.600</strong>
             </div>
             <div class="result-box">
@@ -186,15 +186,15 @@
         </div>
 
         <div class="card">
-          <h3>Vanilla Weapon Auto-Scaling (ADR-007 / 009)</h3>
+          <h3>Vanilla Weapon Auto-Scaling</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr><th>Weapon Group</th><th>Primary Stat</th><th>Pre-HM / HM / Post-ML</th></tr>
               </thead>
               <tbody>
-                <tr><td>Heavy Melee (<code>useTime ≥ 28</code>)</td><td>STR</td><td class="mono">D / C / B</td></tr>
-                <tr><td>Fast Melee (<code>useTime &lt; 28</code>)</td><td>DEX</td><td class="mono">D / C / B</td></tr>
+                <tr><td>Heavy Melee (slow swing)</td><td>STR</td><td class="mono">D / C / B</td></tr>
+                <tr><td>Fast Melee (quick swing)</td><td>DEX</td><td class="mono">D / C / B</td></tr>
                 <tr><td>Balanced Melee</td><td>STR + DEX</td><td class="mono">E+E / D+D / C+C</td></tr>
                 <tr><td>Ranged (Bow/Gun/Repeater)</td><td>DEX (+STR Launchers)</td><td class="mono">D / C / B</td></tr>
                 <tr><td>Standard Magic</td><td>INT</td><td class="mono">D / C / B</td></tr>
@@ -209,11 +209,11 @@
     </section>
 
     <!-- 5 STATUS EFFECTS -->
-    <section id="status" class="wiki-section" data-keywords="status bleed frostbite poison scarlet rot madness arc decay boss cap adr-012">
-      <h2>5 Status Effects (Server-Authoritative · ADR-012)</h2>
+    <section id="status" class="wiki-section" data-keywords="status bleed frostbite poison scarlet rot madness arc decay boss cap">
+      <h2>5 Status Effects</h2>
       <p class="section-desc">
-        Buildup speed scales with <code>ARC</code> (<code>1 + 0.60 × StatCurve</code>).
-        Each boss proc raises that status's threshold by <code>+35%</code> (up to <code>3×</code>). Act caps are locked to the <strong>boss's base Act tier</strong>.
+        Buildup speed scales with <code>ARC</code> (up to <code>+60%</code> at 99 ARC).
+        Each time a status triggers on a boss, its threshold rises by <code>+35%</code> (up to <code>3×</code>). Caps follow each boss's own Act tier.
       </p>
 
       <div class="status-grid">
@@ -221,7 +221,7 @@
           <div class="status-head"><h3>Bleed</h3><span class="badge crimson">Burst</span></div>
           <p class="status-meta">Decay: <code>5s</code> delay · <code>10%/s</code></p>
           <ul>
-            <li><strong>Normal enemies:</strong> <code>8% lifeMax</code> instant burst.</li>
+            <li><strong>Normal enemies:</strong> <code>8%</code> max HP instant burst.</li>
             <li><strong>Bosses:</strong> <code>min(4%, 400 / 1200 / 2500)</code>.</li>
             <li><strong>Immune:</strong> Skeletons, Constructs, Golems, Elden Beast.</li>
           </ul>
@@ -233,7 +233,7 @@
           <ul>
             <li><strong>Normal enemies:</strong> <code>6%</code> burst + <code>+15%</code> DMG taken (10s).</li>
             <li><strong>Bosses:</strong> <code>min(3%, 300 / 900 / 1800)</code> + <code>+12%</code> DMG taken.</li>
-            <li><strong>Interaction:</strong> Direct <strong>Fire</strong> hits clear the debuff to allow re-proccing (ramp stays intact).</li>
+            <li><strong>Interaction:</strong> Direct <strong>Fire</strong> hits clear the debuff to allow re-proccing (threshold ramp remains).</li>
           </ul>
         </article>
 
@@ -241,9 +241,9 @@
           <div class="status-head"><h3>Poison</h3><span class="badge poison-tag">DoT · 12s</span></div>
           <p class="status-meta">Decay: <code>6s</code> delay · <code>8%/s</code></p>
           <ul>
-            <li><strong>Normal enemies:</strong> <code>1.2% lifeMax/s</code> for <code>12s</code>.</li>
+            <li><strong>Normal enemies:</strong> <code>1.2%</code> max HP/s for <code>12s</code>.</li>
             <li><strong>Bosses:</strong> <code>min(0.4%/s, 40 / 120 / 250)</code>.</li>
-            <li><strong>MP-Safe:</strong> Single shared instance per target; stacks independently with Scarlet Rot.</li>
+            <li><strong>Stacking:</strong> One shared DoT per target; stacks independently with Scarlet Rot.</li>
           </ul>
         </article>
 
@@ -251,9 +251,9 @@
           <div class="status-head"><h3>Scarlet Rot</h3><span class="badge rot-tag">Heavy DoT · 15s</span></div>
           <p class="status-meta">Decay: <code>7s</code> delay · <code>6%/s</code></p>
           <ul>
-            <li><strong>Normal enemies:</strong> <code>2.5% lifeMax/s</code> for <code>15s</code>.</li>
+            <li><strong>Normal enemies:</strong> <code>2.5%</code> max HP/s for <code>15s</code>.</li>
             <li><strong>Bosses:</strong> <code>min(0.75%/s, 70 / 200 / 420)</code>.</li>
-            <li><strong>MP-Safe:</strong> Single shared instance; buildup locked while DoT is active.</li>
+            <li><strong>Rule:</strong> Buildup locks while Scarlet Rot is actively ticking.</li>
           </ul>
         </article>
 
@@ -263,16 +263,16 @@
           <ul>
             <li><strong>Normal enemies:</strong> <code>7%</code> burst + <code>20</code> Poise dmg.</li>
             <li><strong>Humanoid bosses:</strong> <code>min(3.5%, 350 / 1000 / 2000)</code> + <code>25</code> Poise.</li>
-            <li><strong>Players:</strong> <code>10% HP</code>, <code>-30% MP</code>, <code>45t</code> stun, <code>4s</code> immunity after proc.</li>
+            <li><strong>Players:</strong> <code>10% HP</code>, <code>-30% MP</code>, brief stun, <code>4s</code> immunity after proc.</li>
           </ul>
         </article>
       </div>
     </section>
 
     <!-- 5 ELEMENTS -->
-    <section id="elements" class="wiki-section" data-keywords="element erelement physical fire magic lightning holy wet rain resist">
-      <h2>5 Secondary Elements (<code>ERElement</code> · ADR-012)</h2>
-      <p class="section-desc">Keeps Terraria's 4 <code>DamageClass</code> types intact. Vanilla weapons resolve via <code>IERWeapon.Element → Projectile/Ammo → ItemID → Physical</code>. Final multiplier is clamped to <code>[0.65×, 1.20×]</code>.</p>
+    <section id="elements" class="wiki-section" data-keywords="element physical fire magic lightning holy wet rain resist">
+      <h2>5 Secondary Elements</h2>
+      <p class="section-desc">Terraria's 4 damage classes stay intact. Weapons also carry one elemental affinity, with boss resistances always clamped between <code>0.65×</code> and <code>1.20×</code> so no build is ever locked out.</p>
 
       <div class="card">
         <div class="elem-controls">
@@ -284,7 +284,7 @@
             <option value="1.20">Weak (1.20×)</option>
             <option value="1.00" selected>Normal (1.00×)</option>
             <option value="0.80">Resistant (0.80×)</option>
-            <option value="0.65">VeryResistant (0.65×)</option>
+            <option value="0.65">Very Resistant (0.65×)</option>
           </select>
         </div>
         <div class="elem-grid" id="elemGrid">
@@ -298,23 +298,23 @@
     </section>
 
     <!-- WORLD & GRACE -->
-    <section id="world" class="wiki-section" data-keywords="worldgen large world crimson caelid nokron radahn site of grace pylon dungeon protection">
-      <h2>Worldgen, Dungeons & Sites of Grace</h2>
+    <section id="world" class="wiki-section" data-keywords="world large world crimson caelid nokron radahn site of grace pylon dungeon protection">
+      <h2>World, Dungeons & Sites of Grace</h2>
       <div class="card-grid cols-2">
         <article class="card">
           <h3>Structure Protection & Meteors</h3>
           <ul>
-            <li>Locked to <strong>Large World (8400×2400)</strong> and <strong>Crimson → Scarlet Rot (Caelid)</strong>.</li>
-            <li>Progression structures (Stormveil, Royal Capital inner keep): high <code>MinPick</code> + Hardmode V conversion immunity.</li>
-            <li>Optional Side Dungeons (Catacombs, Caves, Evergaols): mining, explosives, walls, and actuators locked until <code>IsCleared = true</code>.</li>
-            <li>Defeating <strong>Radahn</strong> carves a meteor shaft at <code>NokronCraterX</code> to open the descent into <strong>Nokron</strong>.</li>
+            <li>Worlds are generated as <strong>Large (8400×2400)</strong> with <strong>Crimson themed as Scarlet Rot (Caelid)</strong>.</li>
+            <li>Major progression landmarks (Stormveil, Royal Capital inner keep) require higher pickaxe tiers and resist evil biome spread.</li>
+            <li>Optional Side Dungeons (Catacombs, Caves, Evergaols) cannot be mined or blasted until cleared.</li>
+            <li>Defeating <strong>Radahn</strong> drops the first meteor at a fixed crater, carving the descent into <strong>Nokron</strong>.</li>
           </ul>
         </article>
         <article class="card">
-          <h3>Sites of Grace (ADR-007)</h3>
+          <h3>Sites of Grace</h3>
           <ul>
             <li><strong>Home Grace:</strong> doubles as a spawn bed; teleporting back automatically refills all Flasks.</li>
-            <li><strong>Pylon-Grace:</strong> vanilla Pylons are reskinned as placeable biome Graces (preserving NPC requirements).</li>
+            <li><strong>Pylon-Grace:</strong> vanilla Pylons become placeable biome Graces (preserving NPC requirements).</li>
             <li><strong>World Grace:</strong> fixed checkpoints inside Dungeons, Castles, and major landmarks.</li>
             <li>Death drops <strong>100% of held Runes</strong>; dying again before recovering them deletes the pile permanently.</li>
           </ul>
@@ -334,7 +334,7 @@
             <li><strong>Godrick the Grafted</strong> — Stormveil Castle (above Dungeon)</li>
             <li><strong>Rennala</strong> — Raya Lucaria Academy</li>
             <li><strong>Starscourge Radahn</strong> — Caelid (opens Nokron meteor crater)</li>
-            <li>Wall of Flesh (Vanilla Rework) → Hardmode</li>
+            <li>Wall of Flesh → Hardmode</li>
           </ol>
         </div>
         <div class="act-col card">
@@ -345,7 +345,7 @@
             <li><strong>Morgott, the Omen King</strong> — Royal Capital</li>
             <li><strong>Mohg</strong> — Underground Sewer</li>
             <li>Nokron Boss — Eternal City</li>
-            <li>Moon Lord (Vanilla Rework) → Post-ML</li>
+            <li>Moon Lord → Post-Moon Lord</li>
           </ol>
         </div>
         <div class="act-col card">
@@ -362,35 +362,33 @@
     </section>
 
     <!-- MULTIPLAYER -->
-    <section id="multiplayer" class="wiki-section" data-keywords="multiplayer server authoritative packet syncplayer netcode">
-      <h2>Multiplayer Authority Architecture</h2>
+    <section id="multiplayer" class="wiki-section" data-keywords="multiplayer coop co-op shared boss stance status runes">
+      <h2>Co-op / Multiplayer Rules</h2>
       <div class="table-wrap card">
         <table>
           <thead>
-            <tr><th>Domain</th><th>Authority</th><th>Sync Mechanism</th></tr>
+            <tr><th>Feature</th><th>Co-op Behavior</th></tr>
           </thead>
           <tbody>
-            <tr><td>5 stats, Level, Runes, Flasks, Class</td><td>Client (<code>ModPlayer</code>)</td><td><code>SyncPlayer</code> / <code>CopyClientState</code> / <code>SendClientChanges</code></td></tr>
-            <tr><td>Boss flags, Side Dungeons, World Graces</td><td>Server (<code>ModSystem</code>)</td><td><code>BitsByte</code> (<code>WorldData</code>) + <code>SyncWorldProtectedZones</code> on join</td></tr>
-            <tr><td>Stance Break, Status buildup & DoTs</td><td>Server (<code>GlobalNPC</code>)</td><td>Server validates weapon, range, and cooldown before broadcast</td></tr>
-            <tr><td>Dodge Roll (remote copy)</td><td>Server-validated</td><td>Broadcasts visual/afterimage only; never mutates remote velocity</td></tr>
-            <tr><td>Hitstop, Slash Trails, Camera Shake</td><td>Client-only</td><td>Guarded by <code>!Main.dedServ</code>; never freezes game loop</td></tr>
+            <tr><td><strong>Stats, Runes & Flasks</strong></td><td>Tracked individually per player; boss kills grant Runes fairly to everyone involved.</td></tr>
+            <tr><td><strong>Dodge Roll</strong></td><td>Each player manages their own i-frames and cooldown; teammates see your dodge roll visuals.</td></tr>
+            <tr><td><strong>Boss Stance Break</strong></td><td>Shared boss stance bar; only one player can claim the <code>2.2×</code> critical strike per stagger.</td></tr>
+            <tr><td><strong>Status Effects</strong></td><td>Buildup is shared; Poison and Scarlet Rot do not multiply per player.</td></tr>
+            <tr><td><strong>Dungeons & Graces</strong></td><td>World checkpoints and cleared Side Dungeons unlock for the entire server.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <!-- ROADMAP -->
-    <section id="roadmap" class="wiki-section" data-keywords="roadmap milestone m0 m1 m2 m3 m4 progress">
-      <h2>Development Roadmap</h2>
+    <section id="roadmap" class="wiki-section" data-keywords="roadmap planned content expansion phases">
+      <h2>Planned Content Phases</h2>
       <div class="roadmap-list card">
-        <div class="rm-item done"><span class="rm-tag">DONE</span><strong>Design & Contracts v1.1 + ADR-012</strong> — 5 Status Effects, 5 Elements, dual audit clean.</div>
-        <div class="rm-item done"><span class="rm-tag">PASS</span><strong>M0.1</strong> — Project scaffold, NetHandler, ERFormulas, WorldSystem (0W/0E · Codex PASS).</div>
-        <div class="rm-item done"><span class="rm-tag">PASS</span><strong>M0.2</strong> — Early Combat Sandbox: Dodge i-frames, Mana-on-hit, Longsword, Margit prototype (0W/0E · Codex PASS).</div>
-        <div class="rm-item active"><span class="rm-tag">WIP</span><strong>M0.3</strong> — Stance Break, Greatsword, Uchigatana, Bleed, Flasks (Build 0W/0E · fixing 3 P1 audit items).</div>
-        <div class="rm-item"><span class="rm-tag">NEXT</span><strong>M0.4</strong> — ERStatsPlayer, Rune Death Drop, Level-Up UI (<code>K</code>).</div>
-        <div class="rm-item"><span class="rm-tag">NEXT</span><strong>M0.5</strong> — Vanilla Auto-Scaling, Ranged Falloff, Summon Active Engagement.</div>
-        <div class="rm-item"><span class="rm-tag">NEXT</span><strong>M0.6 → M4</strong> — Full 4-move Margit → Pre-HM Slice → Hardmode → Post-ML → Pixel Art (45° top-right, 2×2 scale).</div>
+        <div class="rm-item active"><span class="rm-tag">NOW</span><strong>Combat Core Prototype</strong> — Dodge i-frames, Mana-on-hit, Stance Break, sample weapons, Flasks, and 5-stat leveling.</div>
+        <div class="rm-item"><span class="rm-tag">PHASE 1</span><strong>Pre-Hardmode Slice</strong> — Limgrave, Stormveil, Raya Lucaria, Caelid, Godrick, Rennala, Radahn & Sites of Grace.</div>
+        <div class="rm-item"><span class="rm-tag">PHASE 2</span><strong>Hardmode Expansion</strong> — Royal Capital, Godfrey (Golden Shade), Morgott, Mohg, Nokron, Sorceries & Incantations.</div>
+        <div class="rm-item"><span class="rm-tag">PHASE 3</span><strong>Post-Moon Lord Endgame</strong> — Fire Giant, Farum Azula, Haligtree, Maliketh, Malenia, Radagon & Elden Beast.</div>
+        <div class="rm-item"><span class="rm-tag">PHASE 4</span><strong>Art, Audio & Polish</strong> — Full custom pixel art, shaders, sound effects, and co-op balancing.</div>
       </div>
     </section>
   </main>

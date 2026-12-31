@@ -1,4 +1,4 @@
-// Exact formulas synced with TerraER/Core/Balance/ERFormulas.cs
+// TerraER Wiki interactive calculators
 function statCurve(stat) {
   const s = Math.max(10, Math.min(99, stat));
   if (s <= 40) return ((s - 10) / 30) * 0.6;
