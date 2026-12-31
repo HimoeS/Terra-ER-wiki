@@ -198,8 +198,8 @@
     </section>
 
     <!-- 3. MECHANICS (all detailed systems below Roadmap) -->
-    <section id="combat" class="wiki-section" data-keywords="combat dodge iframe stance break crit hitstop mana on hit flask ranged summon">
-      <h2>Combat: Dodge, Mana-on-Hit & Stance Break</h2>
+    <section id="combat" class="wiki-section" data-tags="combat,flasks" data-keywords="combat dodge iframe stance break crit hitstop mana on hit flask ranged summon">
+      <h2>Combat: Dodge, Mana-on-Hit & Stance Break <span class="badge">Combat</span> <span class="badge">Flasks</span></h2>
       <p class="section-desc">Core combat numbers tuned at 60 ticks per second.</p>
 
       <div class="card-grid cols-3">
@@ -249,8 +249,8 @@
       </div>
     </section>
 
-    <section id="stats" class="wiki-section" data-keywords="stats vig mnd end str dex int fai arc soft cap scaling calculator rune level goblin reroll">
-      <h2>8 Build Stats &amp; Scaling / Rune Calculator</h2>
+    <section id="stats" class="wiki-section" data-tags="stats" data-keywords="stats vig mnd end str dex int fai arc soft cap scaling calculator rune level goblin reroll">
+      <h2>8 Build Stats &amp; Scaling / Rune Calculator <span class="badge">Stats</span></h2>
       <p class="section-desc">5 damage stats (<code>STR/DEX/INT/FAI/ARC</code>) plus planned <code>END</code> (Stamina for Dodge &amp; Deflect) and support <code>VIG/MND</code> (bonus HP/MP scaled safely off your Life/Mana Crystals, up to <code>+180 HP</code> / <code>+120 MP</code>, plus mild Flask potency). Soft-cap curve: <strong>40</strong> (60%), <strong>60</strong> (85%), Hard Cap <strong>99</strong> (100%).</p>
 
       <div class="calc-grid">
@@ -318,8 +318,8 @@
       </div>
     </section>
 
-    <section id="status" class="wiki-section" data-keywords="status bleed frostbite poison scarlet rot madness arc decay boss cap">
-      <h2>5 Status Effects</h2>
+    <section id="status" class="wiki-section" data-tags="status" data-keywords="status bleed frostbite poison scarlet rot madness arc decay boss cap">
+      <h2>5 Status Effects <span class="badge">Status</span></h2>
       <p class="section-desc">
         Buildup speed scales with <code>ARC</code> (up to <code>+60%</code> at 99 ARC).
         Each time a status triggers on a boss, its threshold rises by <code>+35%</code> (up to <code>3×</code>). Caps follow each boss's own Act tier.
@@ -378,8 +378,8 @@
       </div>
     </section>
 
-    <section id="elements" class="wiki-section" data-keywords="element physical fire magic lightning holy wet rain resist">
-      <h2>5 Secondary Elements</h2>
+    <section id="elements" class="wiki-section" data-tags="elements" data-keywords="element physical fire magic lightning holy wet rain resist">
+      <h2>5 Secondary Elements <span class="badge">Elements</span></h2>
       <p class="section-desc">Terraria's 4 damage classes stay intact. Weapons also carry one elemental affinity, with boss resistances always clamped between <code>0.65×</code> and <code>1.20×</code> so no build is ever locked out.</p>
 
       <div class="card">
@@ -405,8 +405,8 @@
       </div>
     </section>
 
-    <section id="world" class="wiki-section" data-keywords="world large world crimson caelid nokron radahn site of grace pylon dungeon protection">
-      <h2>World, Dungeons & Sites of Grace</h2>
+    <section id="world" class="wiki-section" data-tags="world" data-keywords="world large world crimson caelid nokron radahn site of grace pylon dungeon protection">
+      <h2>World, Dungeons & Sites of Grace <span class="badge">World</span></h2>
       <div class="card-grid cols-2">
         <article class="card">
           <h3>Structure Protection & Meteors</h3>
@@ -429,8 +429,8 @@
       </div>
     </section>
 
-    <section id="acts" class="wiki-section" data-keywords="act progression boss margit godrick rennala radahn morgott mohg fire giant maliketh malenia elden beast">
-      <h2>Act 1 → Act 3 Progression</h2>
+    <section id="acts" class="wiki-section" data-tags="bosses,flasks" data-keywords="act progression boss margit godrick rennala radahn morgott mohg fire giant maliketh malenia elden beast">
+      <h2>Act 1 → Act 3 Progression <span class="badge">Bosses</span> <span class="badge">Flasks</span></h2>
       <div class="timeline">
         <div class="act-col card">
           <div class="card-kicker">Act 1 · Pre-Hardmode</div>
@@ -456,8 +456,8 @@
       </div>
     </section>
 
-    <section id="multiplayer" class="wiki-section" data-keywords="multiplayer coop co-op shared boss stance status runes">
-      <h2>Co-op / Multiplayer Rules</h2>
+    <section id="multiplayer" class="wiki-section" data-tags="coop" data-keywords="multiplayer coop co-op shared boss stance status runes">
+      <h2>Co-op / Multiplayer Rules <span class="badge">Co-op</span></h2>
       <div class="table-wrap card">
         <table>
           <thead>
@@ -554,7 +554,7 @@ flowchart LR
   Proc -->|Frostbite| F["Burst + 10s<br/>(+15% / +12%)"]
   Proc -->|Poison| P["12s DoT<br/>(1.2% / 0.4%)"]
   Proc -->|Scarlet Rot| R["15s DoT<br/>(2.5% / 0.75%)"]
-  Proc -->|Madness| M["Burst + Poise<br/>(4s Player imm.)"]
+  Proc -->|Madness| M["Confusion on Player<br/>(Boss immune · 4s imm.)"]
   F -.->|Direct Fire| ResetF["Clear &amp; Re-proc<br/>(Keeps ramp)"]
           </pre>
         </article>
