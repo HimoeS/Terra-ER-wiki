@@ -23,25 +23,23 @@
     </div>
 
     <div class="search-wrap">
-      <input type="search" id="wikiSearch" placeholder="Search mechanics, status, bosses..." autocomplete="off" />
+      <input type="search" id="wikiSearch" placeholder="Search roadmap, mechanics, bosses..." autocomplete="off" />
     </div>
 
     <nav class="nav" id="sideNav">
-      <div class="nav-group">Overview</div>
-      <a href="#overview" class="nav-link active">Introduction & Pillars</a>
-      <a href="#diagrams" class="nav-link">Mechanics Diagrams</a>
-      <a href="#roadmap" class="nav-link">Planned Content</a>
+      <div class="nav-group">Project</div>
+      <a href="#overview" class="nav-link active">Introduction</a>
+      <a href="#roadmap" class="nav-link">Roadmap</a>
 
-      <div class="nav-group">Combat & Builds</div>
+      <div class="nav-group">Mechanics</div>
       <a href="#combat" class="nav-link">Dodge, Mana & Stance</a>
       <a href="#stats" class="nav-link">5 Stats & Calculator</a>
       <a href="#status" class="nav-link">5 Status Effects</a>
       <a href="#elements" class="nav-link">5 Elements</a>
-
-      <div class="nav-group">World & Progression</div>
       <a href="#world" class="nav-link">World & Sites of Grace</a>
       <a href="#acts" class="nav-link">Act 1–3 Progression</a>
-      <a href="#multiplayer" class="nav-link">Co-op / Multiplayer</a>
+      <a href="#multiplayer" class="nav-link">Co-op Rules</a>
+      <a href="#diagrams" class="nav-link">Visual Diagrams</a>
     </nav>
 
     <div class="sidebar-footer">
@@ -51,43 +49,153 @@
   </aside>
 
   <main class="content">
-    <!-- OVERVIEW -->
+    <!-- 1. INTRODUCTION (project overview only) -->
     <section id="overview" class="wiki-section hero" data-keywords="terraer intro overview standalone elden ring terraria expansion">
       <div class="eyebrow">Standalone Terraria Expansion Mod</div>
       <h1>TerraER</h1>
       <p class="lead">
-        A standalone expansion combining <strong>Terraria's core sandbox freedom</strong> with
-        <strong>i-frame Dodge Rolls, Stance Breaks, 5-stat build scaling, Sites of Grace, 5 Status Effects</strong>,
-        and <strong>Elden Ring</strong> bosses and biomes.
+        A standalone expansion mod bringing the combat rhythm, 5-stat builds, dark-fantasy world,
+        and iconic bosses of <strong>Elden Ring</strong> directly into <strong>Terraria</strong> —
+        while preserving the sandbox freedom that makes Terraria great.
       </p>
       <div class="meta-strip">
         <div class="meta-item"><span class="meta-label">World Size</span><strong>Large (8400×2400)</strong></div>
         <div class="meta-item"><span class="meta-label">Evil Biome</span><strong>Crimson → Scarlet Rot</strong></div>
         <div class="meta-item"><span class="meta-label">Playstyle</span><strong>Singleplayer & Co-op</strong></div>
-        <div class="meta-item"><span class="meta-label">Status</span><strong class="gold">In Development</strong></div>
+        <div class="meta-item"><span class="meta-label">Status</span><strong class="gold">Work in Progress</strong></div>
       </div>
 
       <div class="pillar-grid">
         <article class="card">
-          <h3>5 Damage Stats Only</h3>
-          <p>No Vigor, Mind, or Endurance. Keeps Terraria's classic Life/Mana Crystal progression intact; invest purely in <code>STR / DEX / INT / FAI / ARC</code>.</p>
+          <h3>Terraria at Heart</h3>
+          <p>Explore, mine, craft, build, and grow stronger with Life/Mana Crystals — with Elden Ring layered seamlessly on top.</p>
         </article>
         <article class="card">
-          <h3>No Stamina Bar</h3>
-          <p>Preserves Terraria's snappy mobility, adding a <code>20-tick</code> Dodge Roll with <code>16 ticks</code> of invulnerability that passes right through contact damage.</p>
+          <h3>Soulslike Combat Flow</h3>
+          <p>Fast, responsive fights without a stamina bar: i-frame Dodge Rolls, Stance Breaks, Critical Strikes, and unique Weapon Arts.</p>
         </article>
         <article class="card">
-          <h3>Mana-on-Hit in Boss Fights</h3>
-          <p>Natural Mana regen is disabled while near a Boss (<code>160 tiles</code>). Recover MP by landing weapon hits paired with the Flask of Cerulean Tears.</p>
+          <h3>Deep Build Identity</h3>
+          <p>Level 5 core stats with Runes, mix vanilla and Elden Ring weapons, trigger 5 Status Effects, and exploit 5 Elements.</p>
         </article>
         <article class="card">
-          <h3>Fair Co-op Rules</h3>
-          <p>Built from the ground up for both solo play and multiplayer — shared boss poise, synchronized status effects, and fair Rune rewards.</p>
+          <h3>Built for Co-op</h3>
+          <p>Fair shared boss rules, synced world checkpoints, and balanced rewards for both solo runs and multiplayer groups.</p>
         </article>
       </div>
     </section>
 
-    <!-- COMBAT -->
+    <!-- 2. ROADMAP (detailed tables right below Introduction) -->
+    <section id="roadmap" class="wiki-section" data-keywords="roadmap planned content coming soon work in progress phases">
+      <h2>Roadmap</h2>
+      <p class="section-desc">Detailed breakdown of every planned phase and current status.</p>
+
+      <div class="phase-stack">
+        <div class="card phase-card">
+          <div class="phase-head">
+            <h3>Phase 0 — Combat Core & Prototype</h3>
+            <span class="status-pill wip">Work in Progress</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Details</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Core Project & Co-op Framework</strong></td><td>Keybinds, formulas, world progression & multiplayer sync foundation</td><td><span class="status-pill done">Done</span></td></tr>
+                <tr><td><strong>Dodge Roll & Mana-on-Hit</strong></td><td>20-tick roll (16t i-frames), boss mana regen lock, 25/14 MP/s cap, Longsword + Margit prototype</td><td><span class="status-pill done">Done</span></td></tr>
+                <tr><td><strong>Stance Break, Greatsword, Uchigatana & Flasks</strong></td><td>Boss stagger bar, 2.2× Crit, Bleed prototype, Crimson & Cerulean Flasks</td><td><span class="status-pill wip">Work in Progress</span></td></tr>
+                <tr><td><strong>5 Stats, Runes & Level-Up Menu</strong></td><td>STR/DEX/INT/FAI/ARC leveling, rune drops on kill, drop/recover runes on death</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Vanilla Weapon Auto-Scaling & Balance</strong></td><td>Auto-scaling (E → B) for vanilla weapons, Ranged falloff, Summon active rules</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Full 4-Move Margit Prototype</strong></td><td>Delayed slam, dagger throw, hammer smash, close combo + full playtest</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card phase-card">
+          <div class="phase-head">
+            <h3>Phase 1 — Pre-Hardmode Slice</h3>
+            <span class="status-pill soon">Coming Soon</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Details</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Large World + Crimson (Scarlet Rot)</strong></td><td>World generation for Limgrave, Caelid, Raya Lucaria & locked Side Dungeons</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Stormveil Castle & Underground Arena</strong></td><td>Built above the vanilla Dungeon with an underground Mini-Boss arena</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Sites of Grace & Town NPCs</strong></td><td>Home Grace (bed + flask refill), Pylon-Grace, World Grace, Melina, Hewg & Enia</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Act 1 Bosses</strong></td><td>Tree Sentinel, Margit, Crucible Knight, Godrick, Rennala & Starscourge Radahn (Nokron crater)</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Full 5 Status Effects & 5 Elements</strong></td><td>Bleed, Frostbite, Poison, Scarlet Rot, Madness + elemental affinities & resistances</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card phase-card">
+          <div class="phase-head">
+            <h3>Phase 2 — Hardmode Expansion</h3>
+            <span class="status-pill soon">Coming Soon</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Details</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Altus Plateau & Royal Capital</strong></td><td>Sealed inner keep unlocking in Hardmode; Golden Seal gate</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Nokron & Underground Sewer</strong></td><td>Eternal City accessed via Radahn's crater & Subterranean Shunning-Grounds</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Act 2 Bosses</strong></td><td>Godfrey (Golden Shade), Morgott, Mohg & Nokron Boss</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Sorceries, Incantations & Talismans</strong></td><td>Expanded spellbooks, Great Runes, Remembrances & Wondrous Physick</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card phase-card">
+          <div class="phase-head">
+            <h3>Phase 3 — Post-Moon Lord Endgame</h3>
+            <span class="status-pill soon">Coming Soon</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Details</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Forge of the Giants & Erdtree Burning</strong></td><td>Fire Giant encounter unlocking Crumbling Farum Azula</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Crumbling Farum Azula</strong></td><td>Endgame floating ruins & Maliketh, the Black Blade</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Miquella's Haligtree (Optional)</strong></td><td>High-difficulty optional biome & Malenia, Blade of Miquella</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Erdtree Sanctuary Finale</strong></td><td>Godfrey → Radagon & Elden Beast</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card phase-card">
+          <div class="phase-head">
+            <h3>Phase 4 — Art, Audio & Polish</h3>
+            <span class="status-pill soon">Coming Soon</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Details</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Custom Pixel Art</strong></td><td>Full custom sprites replacing early placeholders for weapons, bosses, tiles & UI</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Shaders, VFX & Sound Effects</strong></td><td>Slash trails, boss telegraphs, status bursts, impact cues & music themes</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Co-op Balancing & Tuning</strong></td><td>Full multiplayer stress testing and fine-tuning across Classic, Expert & Master</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MECHANICS (all detailed systems below Roadmap) -->
     <section id="combat" class="wiki-section" data-keywords="combat dodge iframe stance break crit hitstop mana on hit flask ranged summon">
       <h2>Combat: Dodge, Mana-on-Hit & Stance Break</h2>
       <p class="section-desc">Core combat numbers tuned at 60 ticks per second.</p>
@@ -139,7 +247,6 @@
       </div>
     </section>
 
-    <!-- STATS CALCULATOR -->
     <section id="stats" class="wiki-section" data-keywords="stats str dex int fai arc soft cap scaling calculator rune level">
       <h2>5 Build Stats & Scaling / Rune Calculator</h2>
       <p class="section-desc">Soft-cap curve: rapid growth up to <strong>40</strong> (60% power), moderate growth to <strong>60</strong> (85%), diminishing returns to the Hard Cap at <strong>99</strong> (100%).</p>
@@ -209,7 +316,6 @@
       </div>
     </section>
 
-    <!-- 5 STATUS EFFECTS -->
     <section id="status" class="wiki-section" data-keywords="status bleed frostbite poison scarlet rot madness arc decay boss cap">
       <h2>5 Status Effects</h2>
       <p class="section-desc">
@@ -270,7 +376,6 @@
       </div>
     </section>
 
-    <!-- 5 ELEMENTS -->
     <section id="elements" class="wiki-section" data-keywords="element physical fire magic lightning holy wet rain resist">
       <h2>5 Secondary Elements</h2>
       <p class="section-desc">Terraria's 4 damage classes stay intact. Weapons also carry one elemental affinity, with boss resistances always clamped between <code>0.65×</code> and <code>1.20×</code> so no build is ever locked out.</p>
@@ -298,7 +403,6 @@
       </div>
     </section>
 
-    <!-- WORLD & GRACE -->
     <section id="world" class="wiki-section" data-keywords="world large world crimson caelid nokron radahn site of grace pylon dungeon protection">
       <h2>World, Dungeons & Sites of Grace</h2>
       <div class="card-grid cols-2">
@@ -323,7 +427,6 @@
       </div>
     </section>
 
-    <!-- ACT PROGRESSION -->
     <section id="acts" class="wiki-section" data-keywords="act progression boss margit godrick rennala radahn morgott mohg fire giant maliketh malenia elden beast">
       <h2>Act 1 → Act 3 Progression</h2>
       <div class="timeline">
@@ -362,7 +465,6 @@
       </div>
     </section>
 
-    <!-- MULTIPLAYER -->
     <section id="multiplayer" class="wiki-section" data-keywords="multiplayer coop co-op shared boss stance status runes">
       <h2>Co-op / Multiplayer Rules</h2>
       <div class="table-wrap card">
@@ -381,10 +483,10 @@
       </div>
     </section>
 
-    <!-- MECHANICS DIAGRAMS -->
+    <!-- VISUAL DIAGRAMS -->
     <section id="diagrams" class="wiki-section" data-keywords="diagram flowchart visual loop combat stance status damage element coop">
-      <h2>Mechanics Diagrams</h2>
-      <p class="section-desc">Visual flowcharts summarizing how TerraER's core systems connect during play.</p>
+      <h2>Visual Mechanics Diagrams</h2>
+      <p class="section-desc">Flowcharts summarizing how TerraER's core systems connect during play.</p>
 
       <div class="diagram-stack">
         <article class="card diagram-card">
@@ -392,9 +494,9 @@
           <pre class="mermaid">
 flowchart LR
   Explore["Explore &amp; Fight\n(Large World · Caelid)"] --> Kill["Defeat Enemies,\nMini-Bosses &amp; Bosses"]
-  Kill --> Loot["Earn Runes, Weapons,\nTalismans &amp; Upgrade Materials"]
+  Kill --> Loot["Earn Runes, Weapons,\nTalismans &amp; Materials"]
   Loot --> Grace["Rest at Site of Grace\n(Heal · Refill Flasks)"]
-  Grace --> Level["Level 5 Stats or\nUpgrade Weapons (+1 to +10)"]
+  Grace --> Level["Level 5 Stats or\nUpgrade (+1 to +10)"]
   Level --> Explore
   Explore -.-> Die["Death"]
   Die --> Drop["Drop 100% Held Runes\n(Lost if you die again)"]
@@ -409,10 +511,10 @@ flowchart TD
   Boss["In Boss Fight\n(Within 160 tiles)"] --> NoRegen["Natural Mana Regen Disabled"]
   NoRegen --> Action{"Player Action"}
   Action -->|Dodge Roll| Roll["20-tick Roll\n(CD: 54t → 43t with DEX)"]
-  Roll --> IFrame["First 16 ticks:\nImmune to Projectiles &amp; Contact Damage"]
-  Action -->|Land Weapon Hits| Hit["Mana-on-Hit\n(Scales with weapon speed)"]
+  Roll --> IFrame["First 16 ticks:\nImmune to Projectiles &amp; Contact"]
+  Action -->|Weapon Hits| Hit["Mana-on-Hit\n(Scales with weapon speed)"]
   Hit --> Cap["1s Sliding Window Cap:\nMelee ≤ 25 MP/s · Ranged ≤ 14 MP/s"]
-  Action -->|Drink Flask| Flask["Crimson / Cerulean Flask\n(0.5s slow sip · 4s CD · No Sickness)"]
+  Action -->|Flask| Flask["Crimson / Cerulean Flask\n(0.5s sip · 4s CD · No Sickness)"]
   Action -->|Mana Potion| Vanilla["Vanilla Mana Potion\n(Heavier Sickness: -50% DMG)"]
           </pre>
         </article>
@@ -426,7 +528,7 @@ stateDiagram-v2
   Normal --> Recovering: 6s without Stance DMG
   Recovering --> Normal: Recovers 15%/s or hit again
   Normal --> Staggered: Stance reaches 0 (2.5s window)
-  Staggered --> Immunity: Next melee hit claims\n2.2× Critical Strike (once per break)
+  Staggered --> Immunity: Next melee hit claims\n2.2× Critical Strike (once)
   Staggered --> Immunity: 2.5s expires
   Immunity --> Normal: 1.5s Stance immunity ends
           </pre>
@@ -468,18 +570,6 @@ flowchart TD
   F -.->|Direct Fire Hit| ResetF["Clears Frostbite to re-proc\n(Threshold ramp remains)"]
           </pre>
         </article>
-      </div>
-    </section>
-
-    <!-- ROADMAP -->
-    <section id="roadmap" class="wiki-section" data-keywords="roadmap planned content expansion phases">
-      <h2>Planned Content Phases</h2>
-      <div class="roadmap-list card">
-        <div class="rm-item active"><span class="rm-tag">NOW</span><strong>Combat Core Prototype</strong> — Dodge i-frames, Mana-on-hit, Stance Break, sample weapons, Flasks, and 5-stat leveling.</div>
-        <div class="rm-item"><span class="rm-tag">PHASE 1</span><strong>Pre-Hardmode Slice</strong> — Limgrave, Stormveil, Raya Lucaria, Caelid, Godrick, Rennala, Radahn & Sites of Grace.</div>
-        <div class="rm-item"><span class="rm-tag">PHASE 2</span><strong>Hardmode Expansion</strong> — Royal Capital, Godfrey (Golden Shade), Morgott, Mohg, Nokron, Sorceries & Incantations.</div>
-        <div class="rm-item"><span class="rm-tag">PHASE 3</span><strong>Post-Moon Lord Endgame</strong> — Fire Giant, Farum Azula, Haligtree, Maliketh, Malenia, Radagon & Elden Beast.</div>
-        <div class="rm-item"><span class="rm-tag">PHASE 4</span><strong>Art, Audio & Polish</strong> — Full custom pixel art, shaders, sound effects, and co-op balancing.</div>
       </div>
     </section>
   </main>

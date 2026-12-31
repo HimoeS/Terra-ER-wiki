@@ -141,20 +141,25 @@ if (wetToggle && resistSelect) {
 if (window.mermaid) {
   window.mermaid.initialize({
     startOnLoad: true,
-    theme: "base",
+    theme: "dark",
     securityLevel: "loose",
-    flowchart: { curve: "basis", htmlLabels: true },
+    flowchart: { curve: "basis", htmlLabels: true, nodeSpacing: 36, rankSpacing: 44 },
     themeVariables: {
       darkMode: true,
-      background: "#0c0c0f",
-      primaryColor: "#1b1b22",
-      primaryTextColor: "#e8e0cf",
+      background: "#0a0a0d",
+      mainBkg: "#1b1b24",
+      nodeBorder: "#c9a45c",
+      clusterBkg: "#141419",
+      clusterBorder: "#8a6e39",
+      primaryColor: "#1b1b24",
+      primaryTextColor: "#f0e8d8",
       primaryBorderColor: "#c9a45c",
       secondaryColor: "#141419",
       secondaryBorderColor: "#8a6e39",
       tertiaryColor: "#141419",
-      lineColor: "#a8915c",
-      edgeLabelBackground: "#141419",
+      textColor: "#f0e8d8",
+      lineColor: "#b99752",
+      edgeLabelBackground: "#121217",
       fontFamily: "Inter, system-ui, sans-serif",
       fontSize: "13px"
     }
