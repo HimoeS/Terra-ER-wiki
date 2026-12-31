@@ -32,8 +32,8 @@
       <a href="#roadmap" class="nav-link">Roadmap</a>
 
       <div class="nav-group">Mechanics</div>
-      <a href="#combat" class="nav-link">Dodge, Mana & Stance</a>
-      <a href="#stats" class="nav-link">5 Stats & Calculator</a>
+      <a href="#combat" class="nav-link">Dodge, Deflect & Stance</a>
+      <a href="#stats" class="nav-link">8 Stats & Calculator</a>
       <a href="#status" class="nav-link">5 Status Effects</a>
       <a href="#elements" class="nav-link">5 Elements</a>
       <a href="#world" class="nav-link">World & Sites of Grace</a>
@@ -72,11 +72,11 @@
         </article>
         <article class="card">
           <h3>Soulslike Combat Flow</h3>
-          <p>Fast, responsive fights without a stamina bar: i-frame Dodge Rolls, Stance Breaks, Critical Strikes, and unique Weapon Arts.</p>
+          <p>Fast, responsive fights: i-frame Dodge Rolls, Sekiro-style Deflects, Stance Breaks, Critical Strikes, and unique Weapon Arts.</p>
         </article>
         <article class="card">
           <h3>Deep Build Identity</h3>
-          <p>Level 5 core stats with Runes, mix vanilla and Elden Ring weapons, trigger 5 Status Effects, and exploit 5 Elements.</p>
+          <p>Level 8 stats with Runes (5 damage stats + <code>END</code> stamina &amp; support <code>VIG/MND</code>), 5 Status Effects, 5 Elements, and Boss Core crafting.</p>
         </article>
         <article class="card">
           <h3>Built for Co-op</h3>
@@ -129,6 +129,8 @@
                 <tr><td><strong>Sites of Grace & Town NPCs</strong></td><td>Home Grace (bed + flask refill), Pylon-Grace, World Grace, Melina, Hewg & Enia</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
                 <tr><td><strong>Act 1 Bosses</strong></td><td>Tree Sentinel, Margit, Crucible Knight, Godrick, Rennala & Starscourge Radahn (Nokron crater)</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
                 <tr><td><strong>Full 5 Status Effects & 5 Elements</strong></td><td>Bleed, Frostbite, Poison, Scarlet Rot, Madness + elemental affinities & resistances</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Sekiro-Style Deflect, Stamina &amp; 8 Stats</strong></td><td>Right-Click Deflect/Block (bonus Stance damage), Stamina for Dodge/Deflect, support VIG/MND/END</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>Boss Stones, Boss Cores &amp; Goblin Reroll</strong></td><td>Boss-dropped upgrade stones (+1..+10), Bell Bearings, Boss Core synthesis &amp; Goblin Tinkerer stat rerolls</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -202,19 +204,19 @@
 
       <div class="card-grid cols-3">
         <div class="card">
-          <div class="card-kicker">Dodge Roll</div>
+          <div class="card-kicker">Dodge Roll (Left Alt)</div>
           <div class="big-num">16 / 20 <span class="unit">ticks</span></div>
           <p>The first <code>16 ticks</code> (0.27s) grant full immunity to both projectiles and contact damage. Base cooldown is <code>54t</code> (0.90s), reduced up to <code>20%</code> by DEX (min <code>43t</code>).</p>
         </div>
         <div class="card">
-          <div class="card-kicker">Mana-on-Hit</div>
-          <div class="big-num">25 / 14 <span class="unit">MP/s</span></div>
-          <p>Capped over a sliding 1-second window: <code>25 MP/s</code> for True Melee and <code>14 MP/s</code> for Ranged/Projectiles. Staves and seals include a zero-cost basic attack that restores MP.</p>
+          <div class="card-kicker">Deflect &amp; Block (Right-Click · Planned)</div>
+          <div class="big-num">10–12 <span class="unit">ticks</span></div>
+          <p>Every melee weapon &amp; shield can deflect (shields cost less Stamina). Rewards bonus Stance damage (capped once per attack wave), while red <strong>Perilous</strong> attacks must be dodged. <strong>Light Attacks cost 0 Stamina.</strong></p>
         </div>
         <div class="card">
-          <div class="card-kicker">Stance Break</div>
+          <div class="card-kicker">Stance Break &amp; Weapon Art (F)</div>
           <div class="big-num">2.2× <span class="unit">Crit</span></div>
-          <p>Broken bosses stagger for <code>2.5s</code>. The next melee hit consumes the stagger once for a <code>2.2×</code> critical strike (replaces vanilla crit) with a punchy hitstop feel.</p>
+          <p>Broken bosses stagger for <code>2.5s</code>. The next melee hit claims a single <code>2.2×</code> critical strike. Boss grabs grant brief boss invulnerability (<code>1.5–2.0s</code>) and pause DoTs.</p>
         </div>
       </div>
 
@@ -247,9 +249,9 @@
       </div>
     </section>
 
-    <section id="stats" class="wiki-section" data-keywords="stats str dex int fai arc soft cap scaling calculator rune level">
-      <h2>5 Build Stats & Scaling / Rune Calculator</h2>
-      <p class="section-desc">Soft-cap curve: rapid growth up to <strong>40</strong> (60% power), moderate growth to <strong>60</strong> (85%), diminishing returns to the Hard Cap at <strong>99</strong> (100%).</p>
+    <section id="stats" class="wiki-section" data-keywords="stats vig mnd end str dex int fai arc soft cap scaling calculator rune level goblin reroll">
+      <h2>8 Build Stats &amp; Scaling / Rune Calculator</h2>
+      <p class="section-desc">5 damage stats (<code>STR/DEX/INT/FAI/ARC</code>) plus planned <code>END</code> (Stamina for Dodge &amp; Deflect) and support <code>VIG/MND</code> (bonus HP/MP &amp; Flask potency on top of Terraria's Life/Mana Crystals). Soft-cap curve: <strong>40</strong> (60%), <strong>60</strong> (85%), Hard Cap <strong>99</strong> (100%).</p>
 
       <div class="calc-grid">
         <div class="card">
