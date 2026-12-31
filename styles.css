@@ -547,6 +547,12 @@ tr:last-child td { border-bottom: none; }
   max-width: none;
   height: auto;
   display: inline-block;
+  overflow: visible !important;
+}
+
+.diagram-card svg foreignObject,
+.diagram-card svg foreignObject > div {
+  overflow: visible !important;
 }
 
 .diagram-card svg .node rect,

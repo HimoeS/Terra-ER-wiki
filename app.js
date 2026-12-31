@@ -51,7 +51,9 @@ function renderDiagramsIfNeeded() {
   const diagramsSection = document.getElementById("diagrams");
   if (!diagramsSection || !diagramsSection.classList.contains("active-view")) return;
   mermaidRendered.done = true;
-  Promise.resolve(window.mermaid.run({ querySelector: "#diagrams .mermaid" }))
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fontsReady
+    .then(() => window.mermaid.run({ querySelector: "#diagrams .mermaid" }))
     .then(cleanupEmptyEdgeLabels)
     .catch(() => {});
 }
