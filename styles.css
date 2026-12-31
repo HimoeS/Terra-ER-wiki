@@ -585,13 +585,19 @@ tr:last-child td { border-bottom: none; }
   stroke: #b99752 !important;
 }
 
+.diagram-card svg .edgeLabel p:empty,
+.diagram-card svg .edgeLabel span:empty,
+.diagram-card svg .edgeLabel div:empty {
+  display: none !important;
+}
+
 .diagram-card svg .edgeLabel,
 .diagram-card svg .edgeLabel p,
 .diagram-card svg .edgeLabel span,
 .diagram-card svg .edgeLabel foreignObject div {
-  background-color: #121217 !important;
   color: #d8c79c !important;
   fill: #d8c79c !important;
+  background-color: transparent !important;
 }
 
 .diagram-card svg .edgeLabel rect,
@@ -599,6 +605,10 @@ tr:last-child td { border-bottom: none; }
   fill: #121217 !important;
   background-color: #121217 !important;
   opacity: 0.96 !important;
+}
+
+.diagram-card svg .labelBkg:empty {
+  display: none !important;
 }
 
 /* Roadmap Detailed Tables */
