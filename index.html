@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraER Wiki — Elden Ring Expansion Mod for Terraria</title>
+  <meta name="description" content="Tài liệu Wiki chính thức của TerraER — bản mở rộng độc lập chủ đề Elden Ring cho Terraria (tModLoader 1.4.4+ / .NET 8)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Mở menu">Menu</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <div class="brand-title">TerraER</div>
+        <div class="brand-sub">tModLoader 1.4.4+ Wiki</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="wikiSearch" placeholder="Tìm cơ chế, status, boss..." autocomplete="off" />
+    </div>
+
+    <nav class="nav" id="sideNav">
+      <div class="nav-group">Tổng quan</div>
+      <a href="#overview" class="nav-link active">Giới thiệu & Trụ cột</a>
+      <a href="#roadmap" class="nav-link">Lộ trình phát triển</a>
+
+      <div class="nav-group">Chiến đấu & Build</div>
+      <a href="#combat" class="nav-link">Dodge, MP & Stance</a>
+      <a href="#stats" class="nav-link">5 Chỉ số & Máy tính</a>
+      <a href="#status" class="nav-link">5 Status Effects</a>
+      <a href="#elements" class="nav-link">5 Nguyên tố (ERElement)</a>
+
+      <div class="nav-group">Thế giới & Tiến trình</div>
+      <a href="#world" class="nav-link">Large World & Grace</a>
+      <a href="#acts" class="nav-link">Tiến trình Act 1–3</a>
+      <a href="#multiplayer" class="nav-link">Kiến trúc Multiplayer</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>Build v0.1 · ADR-001 → ADR-012</span>
+      <span>Standalone · Large · Crimson</span>
+    </div>
+  </aside>
+
+  <main class="content">
+    <!-- OVERVIEW -->
+    <section id="overview" class="wiki-section hero" data-keywords="terraer gioi thieu tong quan standalone elden ring terraria">
+      <div class="eyebrow">Standalone Expansion Mod · tModLoader 1.4.4+</div>
+      <h1>TerraER</h1>
+      <p class="lead">
+        Bản mở rộng độc lập kết hợp <strong>80–100% lõi tự do của Terraria</strong> với nhịp chiến đấu
+        <strong>Dodge i-frame, Stance Break, build 5 chỉ số, Site of Grace, 5 Status Effects</strong>
+        và chuỗi Boss/Biome chủ đề <strong>Elden Ring</strong>.
+      </p>
+      <div class="meta-strip">
+        <div class="meta-item"><span class="meta-label">Thế giới</span><strong>Large (8400×2400)</strong></div>
+        <div class="meta-item"><span class="meta-label">Evil Biome</span><strong>Crimson → Scarlet Rot</strong></div>
+        <div class="meta-item"><span class="meta-label">Nền tảng</span><strong>.NET 8.0 · C# 12</strong></div>
+        <div class="meta-item"><span class="meta-label">Trạng thái</span><strong class="gold">Milestone 0 (M0.3)</strong></div>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="card">
+          <h3>Chỉ 5 chỉ số sát thương</h3>
+          <p>Bỏ Vigor, Mind, Endurance. Giữ nguyên vòng lặp Life/Mana Crystal gốc của Terraria; chỉ build <code>STR / DEX / INT / FAI / ARC</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Không thanh Stamina</h3>
+          <p>Giữ độ cơ động Terraria, bổ sung Dodge Roll <code>20 ticks</code> có <code>16 ticks</code> i-frame đầu và tắt contact damage khi lăn né.</p>
+        </article>
+        <article class="card">
+          <h3>Mana-on-Hit khi đánh Boss</h3>
+          <p>Trong bán kính Boss (<code>160 tiles</code>), tắt hồi Mana tự nhiên. Hồi MP bằng đòn đánh vũ khí kết hợp Flask of Cerulean Tears.</p>
+        </article>
+        <article class="card">
+          <h3>Multiplayer-Ready từ ngày đầu</h3>
+          <p>State nhân vật trong <code>ModPlayer</code>; cờ thế giới, Stance, Status và cấp Rune do Server quản lý chặt chẽ.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMBAT -->
+    <section id="combat" class="wiki-section" data-keywords="combat dodge iframe stance break crit hitstop mana on hit flask ranged summon">
+      <h2>Chiến đấu: Dodge, Mana-on-Hit & Stance Break</h2>
+      <p class="section-desc">Thông số khóa cứng theo <code>FORMULAS_AND_BALANCE.md</code> và <code>ERFormulas.cs</code>.</p>
+
+      <div class="card-grid cols-3">
+        <div class="card">
+          <div class="card-kicker">Dodge Roll · ADR-003</div>
+          <div class="big-num">16 / 20 <span class="unit">ticks</span></div>
+          <p>Cửa sổ bất tử (<code>IsInIFrames &rArr; DodgeTimer &gt; 4</code>) miễn cả đạn lẫn contact damage. Cooldown cơ bản <code>54t</code>, giảm tối đa <code>20%</code> theo DEX (tối thiểu <code>43t</code>).</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Mana-on-Hit · ADR-008</div>
+          <div class="big-num">25 / 14 <span class="unit">MP/s</span></div>
+          <p>Giới hạn cửa sổ trượt <code>60 ticks</code>: <code>25 MP/s</code> cho True Melee và <code>14 MP/s</code> cho Ranged/Projectile. Mọi trượng/ấn chú có đòn đánh cơ bản không tốn MP hồi Mana.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Stance Break · ADR-010</div>
+          <div class="big-num">2.2× <span class="unit">Crit</span></div>
+          <p>Boss vỡ Stance khựng <code>150t</code> (2.5s). Đòn cận chiến tiếp theo tiêu thụ Stagger 1 lần trên Server (thay thế crit vanilla, không nhân chồng) kèm Hitstop <code>5t</code> client-only.</p>
+        </div>
+      </div>
+
+      <div class="card formula-box" style="margin-top: 16px;">
+        <h3>Cân bằng Ranged & Summon khi đánh Boss (ADR-009)</h3>
+        <div class="range-demo">
+          <label for="distanceSlider">Khoảng cách tới Boss: <strong id="distanceVal">30</strong> tiles</label>
+          <input type="range" id="distanceSlider" min="5" max="100" value="30" />
+          <div class="range-bar-wrap">
+            <div class="range-bar" id="rangeBar"></div>
+          </div>
+          <div class="range-readout">
+            <span>Hệ số sát thương Ranged: <strong id="rangeMult">1.08× (+8%)</strong></span>
+            <span class="badge" id="rangeZone">Point-Blank Bonus</span>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top: 14px;">
+          <table>
+            <thead>
+              <tr><th>Hệ</th><th>Luật khi đánh Boss</th><th>Hệ số</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Minion Vanilla</strong></td><td>Thụ động &gt; 5 giây không đánh trực tiếp</td><td class="mono crimson">55%</td></tr>
+              <tr><td><strong>Minion Vanilla</strong></td><td>Chủ động đánh / quất Whip trong 5 giây</td><td class="mono glint">110%</td></tr>
+              <tr><td><strong>Flask Crimson / Cerulean</strong></td><td>Animation chậm 0.5s · Cooldown riêng 4s</td><td class="mono gold">Không dính Potion/Mana Sickness</td></tr>
+              <tr><td><strong>Mana Potion Vanilla</strong></td><td>Dùng trong bán kính Boss (160 tiles)</td><td class="mono crimson">Mana Sickness -50% DMG</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS CALCULATOR -->
+    <section id="stats" class="wiki-section" data-keywords="stats str dex int fai arc soft cap scaling calculator rune level">
+      <h2>5 Chỉ số & Máy tính Scaling / Rune</h2>
+      <p class="section-desc">Đường cong Soft Cap dùng trực tiếp từ <code>ERFormulas.StatCurve(stat)</code>: mốc 1 ở <strong>40</strong> (60%), mốc 2 ở <strong>60</strong> (85%), Hard Cap <strong>99</strong> (100%).</p>
+
+      <div class="calc-grid">
+        <div class="card">
+          <h3>Thử nghiệm Scaling vũ khí</h3>
+          <div class="control-row">
+            <label for="statSlider">Giá trị chỉ số: <strong id="statVal">40</strong></label>
+            <input type="range" id="statSlider" min="10" max="99" value="40" />
+          </div>
+          <div class="control-row">
+            <label for="gradeSelect">Hạng Scaling:</label>
+            <select id="gradeSelect">
+              <option value="0.20">E (0.20)</option>
+              <option value="0.35">D (0.35)</option>
+              <option value="0.55">C (0.55)</option>
+              <option value="0.80" selected>B (0.80)</option>
+              <option value="1.10">A (1.10)</option>
+              <option value="1.45">S (1.45)</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="levelSlider">Level nhân vật hiện tại: <strong id="levelVal">10</strong></label>
+            <input type="range" id="levelSlider" min="1" max="99" value="10" />
+          </div>
+          <div class="result-grid">
+            <div class="result-box">
+              <span class="meta-label">StatCurve</span>
+              <strong class="mono gold" id="curveOut">0.600</strong>
+            </div>
+            <div class="result-box">
+              <span class="meta-label">Bonus DMG (Additive)</span>
+              <strong class="mono glint" id="bonusOut">+48.0%</strong>
+            </div>
+            <div class="result-box">
+              <span class="meta-label">Cooldown Dodge (nếu DEX)</span>
+              <strong class="mono" id="dodgeOut">48 ticks</strong>
+            </div>
+            <div class="result-box">
+              <span class="meta-label">Rune lên cấp tiếp</span>
+              <strong class="mono gold" id="runeOut">2,155</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Auto-Scaling vũ khí Vanilla (ADR-007 / 009)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Nhóm vũ khí</th><th>Chỉ số chính</th><th>Pre-HM / HM / Post-ML</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Melee nặng (<code>useTime ≥ 28</code>)</td><td>STR</td><td class="mono">D / C / B</td></tr>
+                <tr><td>Melee nhanh (<code>useTime &lt; 28</code>)</td><td>DEX</td><td class="mono">D / C / B</td></tr>
+                <tr><td>Melee cân bằng</td><td>STR + DEX</td><td class="mono">E+E / D+D / C+C</td></tr>
+                <tr><td>Ranged (Cung/Súng/Repeater)</td><td>DEX (+STR Launcher)</td><td class="mono">D / C / B</td></tr>
+                <tr><td>Magic thông thường</td><td>INT</td><td class="mono">D / C / B</td></tr>
+                <tr><td>Magic Thánh / Lửa / Hồi phục</td><td>FAI</td><td class="mono">D / C / B</td></tr>
+                <tr><td>Summon / Whip</td><td>FAI (+DEX Whip)</td><td class="mono">D / C / B</td></tr>
+                <tr><td>Máu / Độc / Crimson</td><td>+ ARC</td><td class="mono">+E / +D / +C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 STATUS EFFECTS -->
+    <section id="status" class="wiki-section" data-keywords="status bleed frostbite poison scarlet rot madness arc decay boss cap adr-012">
+      <h2>5 Status Effects (Server-Authoritative · ADR-012)</h2>
+      <p class="section-desc">
+        Tốc độ tích lũy tăng theo <code>ARC</code> (<code>1 + 0.60 × StatCurve</code>).
+        Mỗi lần nổ trên Boss, ngưỡng tăng <code>+35%</code> (tối đa <code>3×</code>). Act cap tính theo <strong>tier gốc của Boss</strong>.
+      </p>
+
+      <div class="status-grid">
+        <article class="card status-card bleed">
+          <div class="status-head"><h3>Bleed</h3><span class="badge crimson">Burst</span></div>
+          <p class="status-meta">Decay: trễ <code>5s</code> · tụt <code>10%/s</code></p>
+          <ul>
+            <li><strong>Quái thường:</strong> Nổ <code>8% lifeMax</code> tức thời.</li>
+            <li><strong>Boss:</strong> <code>min(4%, 400 / 1200 / 2500)</code>.</li>
+            <li><strong>Miễn nhiễm:</strong> Xương, Đá, Construct, Elden Beast.</li>
+          </ul>
+        </article>
+
+        <article class="card status-card frost">
+          <div class="status-head"><h3>Frostbite</h3><span class="badge glint">Burst + Debuff</span></div>
+          <p class="status-meta">Decay: trễ <code>6s</code> · tụt <code>8%/s</code></p>
+          <ul>
+            <li><strong>Quái thường:</strong> Nổ <code>6%</code> + <code>+15%</code> DMG nhận (10s).</li>
+            <li><strong>Boss:</strong> <code>min(3%, 300 / 900 / 1800)</code> + <code>+12%</code> DMG nhận.</li>
+            <li><strong>Đặc biệt:</strong> Đòn <strong>Fire</strong> trực tiếp xóa debuff để tích lại (giữ ramp).</li>
+          </ul>
+        </article>
+
+        <article class="card status-card poison">
+          <div class="status-head"><h3>Poison</h3><span class="badge poison-tag">DoT · 12s</span></div>
+          <p class="status-meta">Decay: trễ <code>6s</code> · tụt <code>8%/s</code></p>
+          <ul>
+            <li><strong>Quái thường:</strong> <code>1.2% lifeMax/s</code> trong <code>12s</code>.</li>
+            <li><strong>Boss:</strong> <code>min(0.4%/s, 40 / 120 / 250)</code>.</li>
+            <li><strong>MP-Safe:</strong> 1 instance/mục tiêu, cộng dồn độc lập với Rot.</li>
+          </ul>
+        </article>
+
+        <article class="card status-card rot">
+          <div class="status-head"><h3>Scarlet Rot</h3><span class="badge rot-tag">Heavy DoT · 15s</span></div>
+          <p class="status-meta">Decay: trễ <code>7s</code> · tụt <code>6%/s</code></p>
+          <ul>
+            <li><strong>Quái thường:</strong> <code>2.5% lifeMax/s</code> trong <code>15s</code>.</li>
+            <li><strong>Boss:</strong> <code>min(0.75%/s, 70 / 200 / 420)</code>.</li>
+            <li><strong>MP-Safe:</strong> 1 instance/mục tiêu; khóa buildup khi DoT đang chạy.</li>
+          </ul>
+        </article>
+
+        <article class="card status-card madness">
+          <div class="status-head"><h3>Madness</h3><span class="badge madness-tag">Burst + Poise</span></div>
+          <p class="status-meta">Decay: trễ <code>5s</code> · tụt <code>12%/s</code></p>
+          <ul>
+            <li><strong>Quái thường:</strong> Nổ <code>7%</code> + <code>20</code> Poise dmg.</li>
+            <li><strong>Boss người:</strong> <code>min(3.5%, 350 / 1000 / 2000)</code> + <code>25</code> Poise.</li>
+            <li><strong>Player:</strong> <code>10% HP</code>, mất <code>30% MP</code>, khựng <code>45t</code>, miễn <code>4s</code>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5 ELEMENTS -->
+    <section id="elements" class="wiki-section" data-keywords="element erelement physical fire magic lightning holy wet rain resist">
+      <h2>5 Nguyên tố phụ (<code>ERElement</code> · ADR-012)</h2>
+      <p class="section-desc">Không thay thế 4 <code>DamageClass</code> Terraria. Vũ khí Vanilla suy diễn theo <code>IERWeapon.Element → Projectile/Ammo → ItemID → Physical</code>. Hệ số cuối clamp cứng trong <code>[0.65×, 1.20×]</code>.</p>
+
+      <div class="card">
+        <div class="elem-controls">
+          <label class="toggle-chip">
+            <input type="checkbox" id="wetToggle" />
+            <span>Mục tiêu đang <strong>Wet / dưới mưa</strong> (Lightning ×1.10 · Fire ×0.90)</span>
+          </label>
+          <select id="resistSelect" aria-label="Bậc kháng nguyên tố">
+            <option value="1.20">Weak (1.20×)</option>
+            <option value="1.00" selected>Normal (1.00×)</option>
+            <option value="0.80">Resistant (0.80×)</option>
+            <option value="0.65">VeryResistant (0.65×)</option>
+          </select>
+        </div>
+        <div class="elem-grid" id="elemGrid">
+          <div class="elem-box" data-elem="Physical"><span class="elem-name">Physical</span><strong class="mono">1.00×</strong></div>
+          <div class="elem-box" data-elem="Fire"><span class="elem-name">Fire</span><strong class="mono">1.00×</strong></div>
+          <div class="elem-box" data-elem="Magic"><span class="elem-name">Magic</span><strong class="mono">1.00×</strong></div>
+          <div class="elem-box" data-elem="Lightning"><span class="elem-name">Lightning</span><strong class="mono">1.00×</strong></div>
+          <div class="elem-box" data-elem="Holy"><span class="elem-name">Holy</span><strong class="mono">1.00×</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD & GRACE -->
+    <section id="world" class="wiki-section" data-keywords="worldgen large world crimson caelid nokron radahn site of grace pylon dungeon protection">
+      <h2>Thế giới, Dungeon & Site of Grace</h2>
+      <div class="card-grid cols-2">
+        <article class="card">
+          <h3>Bảo vệ công trình & Thiên thạch</h3>
+          <ul>
+            <li>Khóa <strong>Large World (8400×2400)</strong> và <strong>Crimson → Scarlet Rot (Caelid)</strong>.</li>
+            <li>Công trình theo Act (Stormveil, lõi kín Royal Capital): <code>MinPick</code> cao + miễn nhiễm lây lan Hardmode V.</li>
+            <li>Side Dungeon tự do (Catacombs, Cave, Evergaol): khóa đào/nổ/đặt/wall/actuator cho tới khi <code>IsCleared = true</code>.</li>
+            <li>Hạ <strong>Radahn</strong> lần đầu tự đào trục thiên thạch tại <code>NokronCraterX</code> mở lối xuống <strong>Nokron</strong>.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Hệ thống Site of Grace (ADR-007)</h3>
+          <ul>
+            <li><strong>Home Grace:</strong> hoạt động như giường đặt điểm hồi sinh, teleport về tự reset & nạp đầy Flask.</li>
+            <li><strong>Pylon-Grace:</strong> toàn bộ Pylon Terraria đổi thành Site of Grace đặt tự do (giữ luật đủ NPC xung quanh).</li>
+            <li><strong>World Grace:</strong> điểm mốc cố định trong Dungeon / Castle / Biome.</li>
+            <li>Chết rơi <strong>100% Rune</strong> tại chỗ; chết lần nữa trước khi nhặt lại sẽ mất vĩnh viễn.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT PROGRESSION -->
+    <section id="acts" class="wiki-section" data-keywords="act progression boss margit godrick rennala radahn morgott mohg fire giant maliketh malenia elden beast">
+      <h2>Tiến trình Act 1 → Act 3</h2>
+      <div class="timeline">
+        <div class="act-col card">
+          <div class="card-kicker">Act 1 · Pre-Hardmode</div>
+          <h3>Limgrave · Caelid · Raya Lucaria</h3>
+          <ol class="boss-list">
+            <li>Mini-Boss: Tree Sentinel, Margit, Crucible Knight</li>
+            <li><strong>Godrick the Grafted</strong> — Stormveil Castle (trên Dungeon)</li>
+            <li><strong>Rennala</strong> — Raya Lucaria Academy</li>
+            <li><strong>Starscourge Radahn</strong> — Caelid (mở hố thiên thạch Nokron)</li>
+            <li>Wall of Flesh (Vanilla Rework) → Hardmode</li>
+          </ol>
+        </div>
+        <div class="act-col card">
+          <div class="card-kicker">Act 2 · Hardmode</div>
+          <h3>Altus · Leyndell · Nokron · Sewer</h3>
+          <ol class="boss-list">
+            <li>Godfrey (Bóng vàng) → Talisman Pouch #3</li>
+            <li><strong>Morgott, the Omen King</strong> — Royal Capital</li>
+            <li><strong>Mohg</strong> — Underground Sewer</li>
+            <li>Boss Nokron — Eternal City</li>
+            <li>Moon Lord (Vanilla Rework) → Post-ML</li>
+          </ol>
+        </div>
+        <div class="act-col card">
+          <div class="card-kicker">Act 3 · Post-Moon Lord</div>
+          <h3>Farum Azula · Haligtree · Sanctuary</h3>
+          <ol class="boss-list">
+            <li><strong>Fire Giant</strong> — Forge of the Giants (Đốt Erdtree)</li>
+            <li><strong>Maliketh, the Black Blade</strong> — Farum Azula</li>
+            <li><strong>Malenia</strong> — Miquella's Haligtree (tùy chọn)</li>
+            <li>Godfrey → <strong>Radagon & Elden Beast</strong></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- MULTIPLAYER -->
+    <section id="multiplayer" class="wiki-section" data-keywords="multiplayer server authoritative packet syncplayer netcode">
+      <h2>Kiến trúc Quyền hạn Multiplayer</h2>
+      <div class="table-wrap card">
+        <table>
+          <thead>
+            <tr><th>Thành phần</th><th>Nơi nắm quyền</th><th>Cơ chế đồng bộ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>5 chỉ số, Level, Rune, Flask, Class</td><td>Client (<code>ModPlayer</code>)</td><td><code>SyncPlayer</code> / <code>CopyClientState</code> / <code>SendClientChanges</code></td></tr>
+            <tr><td>Boss Flags, Side Dungeons, World Graces</td><td>Server (<code>ModSystem</code>)</td><td><code>BitsByte</code> (<code>WorldData</code>) + <code>SyncWorldProtectedZones</code> khi join</td></tr>
+            <tr><td>Stance Break, Status Buildup, DoT</td><td>Server (<code>GlobalNPC</code>)</td><td>Server xác thực đòn đánh/HeldItem/cooldown rồi broadcast</td></tr>
+            <tr><td>Dodge Roll (remote copy)</td><td>Server validate</td><td>Chỉ broadcast visual/afterimage, không đổi velocity remote</td></tr>
+            <tr><td>Hitstop, Slash Trail, Camera Shake</td><td>Client-only</td><td>Bọc <code>!Main.dedServ</code>, không đóng băng game loop</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="wiki-section" data-keywords="roadmap milestone m0 m1 m2 m3 m4 progress">
+      <h2>Lộ trình Phát triển</h2>
+      <div class="roadmap-list card">
+        <div class="rm-item done"><span class="rm-tag">DONE</span><strong>Design & Contracts v1.1 + ADR-012</strong> — Đã chốt 5 Status, 5 Elements, Audit kép.</div>
+        <div class="rm-item done"><span class="rm-tag">PASS</span><strong>M0.1</strong> — Khởi tạo project, NetHandler, ERFormulas, WorldSystem (0W/0E · Codex PASS).</div>
+        <div class="rm-item done"><span class="rm-tag">PASS</span><strong>M0.2</strong> — Combat Sandbox sớm: Dodge i-frame, Mana-on-hit, Longsword, Margit prototype (0W/0E · Codex PASS).</div>
+        <div class="rm-item active"><span class="rm-tag">WIP</span><strong>M0.3</strong> — Stance Break, Greatsword, Uchigatana, Bleed, Flasks (Build 0W/0E · đang sửa 3 P1 từ Codex Audit).</div>
+        <div class="rm-item"><span class="rm-tag">NEXT</span><strong>M0.4</strong> — ERStatsPlayer, Rune Death Drop, UI nâng cấp (<code>K</code>).</div>
+        <div class="rm-item"><span class="rm-tag">NEXT</span><strong>M0.5</strong> — Vanilla Auto-Scaling, Ranged Falloff, Summon Active Engagement.</div>
+        <div class="rm-item"><span class="rm-tag">NEXT</span><strong>M0.6 → M4</strong> — Margit full 4 đòn → Pre-HM Slice → Hardmode → Post-ML → Pixel Art (45° top-right, scale 2×2).</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
