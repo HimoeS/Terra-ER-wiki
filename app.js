@@ -192,7 +192,7 @@ if (window.mermaid) {
     startOnLoad: false,
     theme: "dark",
     securityLevel: "loose",
-    flowchart: { curve: "basis", htmlLabels: true, nodeSpacing: 36, rankSpacing: 44 },
+    flowchart: { curve: "basis", htmlLabels: true, nodeSpacing: 28, rankSpacing: 46, padding: 14 },
     themeVariables: {
       darkMode: true,
       background: "#0a0a0d",
