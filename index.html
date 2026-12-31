@@ -116,7 +116,7 @@
 
         <div class="card phase-card">
           <div class="phase-head">
-            <h3>Phase 1 — Pre-Hardmode Slice</h3>
+            <h3>Phase 1 - Pre-Hardmode Slice (Core First, Then Build Zone-by-Zone)</h3>
             <span class="status-pill soon">Coming Soon</span>
           </div>
           <div class="table-wrap">
@@ -125,13 +125,10 @@
                 <tr><th>Feature</th><th>Details</th><th>Status</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>Large World + Crimson (Scarlet Rot)</strong></td><td>World generation for Limgrave, Caelid, Raya Lucaria & locked Side Dungeons</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
-                <tr><td><strong>Stormveil Castle & Underground Arena</strong></td><td>Built above the vanilla Dungeon with an underground Mini-Boss arena</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
-                <tr><td><strong>Sites of Grace & Town NPCs</strong></td><td>Home Grace (bed + flask refill), Pylon-Grace, World Grace, Melina, Hewg & Enia</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
-                <tr><td><strong>Act 1 Bosses</strong></td><td>Tree Sentinel, Margit, Crucible Knight, Godrick, Rennala & Starscourge Radahn (Nokron crater)</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
-                <tr><td><strong>Full 5 Status Effects & 5 Elements</strong></td><td>Bleed, Frostbite, Poison, Scarlet Rot, Madness + elemental affinities & resistances</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
-                <tr><td><strong>Sekiro-Style Deflect, Stamina &amp; 8 Stats</strong></td><td>Right-Click Deflect/Block (bonus Stance damage), Stamina for Dodge/Deflect, support VIG/MND/END</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
-                <tr><td><strong>Boss Stones, Boss Cores &amp; Goblin Reroll</strong></td><td>Boss-dropped upgrade stones (+1..+10), Bell Bearings, Boss Core synthesis &amp; Goblin Tinkerer rerolls (Runes + materials)</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>1. Core Systems</strong></td><td>World creation lock (Large + Crimson), 8 stats (VIG/MND/END), Sekiro Deflect (RMB, boss-only), Perilous/Grab/Riposte, full 5 Status Effects &amp; 5 Elements</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>2. Progression &amp; Loot Economy</strong></td><td>Sites of Grace &amp; Town NPCs (Melina, Hewg, Enia), Boss Stones (+1..+10), Bell Bearings, Boss Cores, Goblin Tinkerer rerolls, Flask Seed/Tear caps</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>3. Worldgen &amp; Structures (One Zone at a Time)</strong></td><td>Lock full footprint, visuals &amp; 10-state boss animations per zone before moving to the next: Stormveil Castle -> Limgrave / Catacombs -> Raya Lucaria -> Caelid / Radahn</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>4. Act 1 Bosses &amp; Biomes</strong></td><td>Tree Sentinel, Margit, Crucible Knight, Godrick, Rennala &amp; Starscourge Radahn (Nokron crater); 7 themed biomes (Forest, Desert, Jungle, Crimson, Ocean, Dungeon, Granite)</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -410,10 +407,10 @@
       <h2>World, Dungeons & Sites of Grace <span class="badge">World</span></h2>
       <div class="card-grid cols-2">
         <article class="card">
-          <h3>Structure Protection & Meteors</h3>
+          <h3>Structure Protection &amp; Meteors</h3>
           <ul>
-            <li>Worlds are generated as <strong>Large (8400×2400)</strong> with <strong>Crimson themed as Scarlet Rot (Caelid)</strong>.</li>
-            <li>Major progression landmarks (Stormveil, Royal Capital inner keep) require higher pickaxe tiers and resist evil biome spread.</li>
+            <li>Worlds are generated as <strong>Large (8400x2400)</strong> with <strong>Crimson themed as Scarlet Rot (Caelid)</strong>.</li>
+            <li>Each major zone is finalized one at a time (full footprint, visuals &amp; boss animations) so late edits never break world layout.</li>
             <li>Optional Side Dungeons (Catacombs, Caves, Evergaols) cannot be mined or blasted until cleared.</li>
             <li>Defeating <strong>Radahn</strong> drops the first meteor at a fixed crater, carving the descent into <strong>Nokron</strong>.</li>
           </ul>
@@ -427,6 +424,31 @@
             <li>Death drops <strong>100% of held Runes</strong>; dying again before recovering them deletes the pile permanently.</li>
           </ul>
         </article>
+      </div>
+      <div class="card table-wrap" style="margin-top: 16px;">
+        <h3>Terraria Biome -&gt; Elden Ring Theme Mapping</h3>
+        <table>
+          <thead>
+            <tr><th>Vanilla Biome</th><th>Elden Ring Theme</th><th>Phase</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Forest</td><td>Limgrave</td><td>Phase 1</td></tr>
+            <tr><td>Desert</td><td>Wailing Dunes / Redmane Outskirts</td><td>Phase 1</td></tr>
+            <tr><td>Jungle</td><td>Liurnia of the Lakes</td><td>Phase 1</td></tr>
+            <tr><td>Crimson</td><td>Caelid (Scarlet Rot)</td><td>Phase 1</td></tr>
+            <tr><td>Ocean</td><td>Weeping Peninsula</td><td>Phase 1</td></tr>
+            <tr><td>Dungeon</td><td>Stormveil Castle / Catacombs</td><td>Phase 1</td></tr>
+            <tr><td>Granite</td><td>Sellia Crystal Tunnel</td><td>Phase 1</td></tr>
+            <tr><td>Hallow</td><td>Altus Plateau / Erdtree</td><td>Phase 2</td></tr>
+            <tr><td>Cavern / Underground</td><td>Siofra River / Nokron / Nokstella</td><td>Phase 2</td></tr>
+            <tr><td>Underworld</td><td>Mt. Gelmir / Volcano Manor</td><td>Phase 2</td></tr>
+            <tr><td>Glowing Mushroom</td><td>Ainsel River</td><td>Phase 2</td></tr>
+            <tr><td>Jungle Temple</td><td>Ancient Ruins of Rauh</td><td>Phase 2</td></tr>
+            <tr><td>Marble</td><td>Leyndell / Divine Tower</td><td>Phase 2</td></tr>
+            <tr><td>Snow / Ice</td><td>Mountaintops of the Giants / Consecrated Snowfield</td><td>Phase 3</td></tr>
+            <tr><td>Sky / Space</td><td>Crumbling Farum Azula</td><td>Phase 3</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
