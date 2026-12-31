@@ -38,12 +38,22 @@ const searchInput = document.getElementById("wikiSearch");
 const sections = Array.from(document.querySelectorAll(".wiki-section"));
 const mermaidRendered = { done: false };
 
+function cleanupEmptyEdgeLabels() {
+  document.querySelectorAll("#diagrams svg .edgeLabel, #diagrams svg .labelBkg").forEach((el) => {
+    if (!el.textContent || el.textContent.trim() === "") {
+      el.style.display = "none";
+    }
+  });
+}
+
 function renderDiagramsIfNeeded() {
   if (mermaidRendered.done || !window.mermaid) return;
   const diagramsSection = document.getElementById("diagrams");
   if (!diagramsSection || !diagramsSection.classList.contains("active-view")) return;
   mermaidRendered.done = true;
-  window.mermaid.run({ querySelector: "#diagrams .mermaid" });
+  Promise.resolve(window.mermaid.run({ querySelector: "#diagrams .mermaid" }))
+    .then(cleanupEmptyEdgeLabels)
+    .catch(() => {});
 }
 
 function showRoute(rawHash) {
