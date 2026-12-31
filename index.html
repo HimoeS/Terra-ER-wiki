@@ -507,15 +507,15 @@ flowchart LR
         </article>
 
         <article class="card diagram-card">
-          <h3>2. Combat: Dodge Roll, Mana-on-Hit &amp; Flasks</h3>
+          <h3>2. Combat: Dodge, Deflect, Mana-on-Hit &amp; Flasks</h3>
           <pre class="mermaid">
 flowchart LR
   Boss["Boss Fight<br/>(&le; 160 tiles)"] --> NoRegen["Mana Regen Off"]
   NoRegen --> Action{"Action"}
-  Action -->|Dodge Roll| Roll["20-tick Roll<br/>(CD: 54t &rarr; 43t DEX)"] --> IFrame["16t i-Frames<br/>(No Contact DMG)"]
-  Action -->|Weapon Hit| Hit["Mana-on-Hit<br/>(Scales w/ speed)"] --> Cap["1s Cap:<br/>25 Melee / 14 Ranged"]
+  Action -->|Dodge (Alt)| Roll["20t Roll<br/>(54t &rarr; 43t DEX)"] --> IFrame["16t i-Frames<br/>(No Contact DMG)"]
+  Action -->|Deflect (RMB)| Def["10-12t Window<br/>(Boss Only · +Stance)"] --> Red["Red Perilous:<br/>Must Dodge"]
+  Action -->|Hit (0 Sta)| Hit["Mana-on-Hit<br/>(Scales w/ speed)"] --> Cap["1s Cap:<br/>25 Melee / 14 Ranged"]
   Action -->|Flask| Flask["Crimson / Cerulean<br/>(0.5s sip · 4s CD)"]
-  Action -->|Mana Potion| Vanilla["Heavier Sickness<br/>(-50% DMG)"]
           </pre>
         </article>
 
