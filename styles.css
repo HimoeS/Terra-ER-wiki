@@ -516,6 +516,33 @@ tr:last-child td { border-bottom: none; }
 
 .boss-list { margin-top: 8px; }
 
+/* Diagrams */
+.diagram-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.diagram-card {
+  overflow-x: auto;
+}
+
+.diagram-card pre.mermaid {
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 10px 0 0;
+  display: flex;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.diagram-card svg {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Roadmap */
 .roadmap-list { display: flex; flex-direction: column; gap: 10px; }
 

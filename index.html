@@ -29,6 +29,7 @@
     <nav class="nav" id="sideNav">
       <div class="nav-group">Overview</div>
       <a href="#overview" class="nav-link active">Introduction & Pillars</a>
+      <a href="#diagrams" class="nav-link">Mechanics Diagrams</a>
       <a href="#roadmap" class="nav-link">Planned Content</a>
 
       <div class="nav-group">Combat & Builds</div>
@@ -380,6 +381,96 @@
       </div>
     </section>
 
+    <!-- MECHANICS DIAGRAMS -->
+    <section id="diagrams" class="wiki-section" data-keywords="diagram flowchart visual loop combat stance status damage element coop">
+      <h2>Mechanics Diagrams</h2>
+      <p class="section-desc">Visual flowcharts summarizing how TerraER's core systems connect during play.</p>
+
+      <div class="diagram-stack">
+        <article class="card diagram-card">
+          <h3>1. Core Gameplay Loop</h3>
+          <pre class="mermaid">
+flowchart LR
+  Explore["Explore &amp; Fight\n(Large World · Caelid)"] --> Kill["Defeat Enemies,\nMini-Bosses &amp; Bosses"]
+  Kill --> Loot["Earn Runes, Weapons,\nTalismans &amp; Upgrade Materials"]
+  Loot --> Grace["Rest at Site of Grace\n(Heal · Refill Flasks)"]
+  Grace --> Level["Level 5 Stats or\nUpgrade Weapons (+1 to +10)"]
+  Level --> Explore
+  Explore -.-> Die["Death"]
+  Die --> Drop["Drop 100% Held Runes\n(Lost if you die again)"]
+  Drop --> Grace
+          </pre>
+        </article>
+
+        <article class="card diagram-card">
+          <h3>2. Combat: Dodge Roll, Mana-on-Hit &amp; Flasks</h3>
+          <pre class="mermaid">
+flowchart TD
+  Boss["In Boss Fight\n(Within 160 tiles)"] --> NoRegen["Natural Mana Regen Disabled"]
+  NoRegen --> Action{"Player Action"}
+  Action -->|Dodge Roll| Roll["20-tick Roll\n(CD: 54t → 43t with DEX)"]
+  Roll --> IFrame["First 16 ticks:\nImmune to Projectiles &amp; Contact Damage"]
+  Action -->|Land Weapon Hits| Hit["Mana-on-Hit\n(Scales with weapon speed)"]
+  Hit --> Cap["1s Sliding Window Cap:\nMelee ≤ 25 MP/s · Ranged ≤ 14 MP/s"]
+  Action -->|Drink Flask| Flask["Crimson / Cerulean Flask\n(0.5s slow sip · 4s CD · No Sickness)"]
+  Action -->|Mana Potion| Vanilla["Vanilla Mana Potion\n(Heavier Sickness: -50% DMG)"]
+          </pre>
+        </article>
+
+        <article class="card diagram-card">
+          <h3>3. Stance Break &amp; Critical Strike</h3>
+          <pre class="mermaid">
+stateDiagram-v2
+  [*] --> Normal
+  Normal --> Normal: Take Stance DMG (resets 6s delay)
+  Normal --> Recovering: 6s without Stance DMG
+  Recovering --> Normal: Recovers 15%/s or hit again
+  Normal --> Staggered: Stance reaches 0 (2.5s window)
+  Staggered --> Immunity: Next melee hit claims\n2.2× Critical Strike (once per break)
+  Staggered --> Immunity: 2.5s expires
+  Immunity --> Normal: 1.5s Stance immunity ends
+          </pre>
+        </article>
+
+        <article class="card diagram-card">
+          <h3>4. Damage Calculation Pipeline</h3>
+          <pre class="mermaid">
+flowchart TD
+  Base["Base Weapon Damage"] --> Scale["+ Additive 5-Stat Scaling\n(STR / DEX / INT / FAI / ARC)"]
+  Scale --> Req{"Missing Mod\nWeapon Stats?"}
+  Req -->|Yes| Pen["× 0.60 Damage\nWeapon Art Locked"]
+  Req -->|No| Type{"Attack Type"}
+  Pen --> Type
+  Type -->|Ranged| Rng["Distance Modifier:\n≤30t: 108% · 30–45t: 100% · ≥80t: 40%"]
+  Type -->|Vanilla Minions| Sum["Active Engagement:\nActive ≤5s: 110% · Passive &gt;5s: 55%"]
+  Type -->|Melee / Magic| Elem
+  Rng --> Elem
+  Sum --> Elem
+  Elem["Elemental Resistance\n(0.65× – 1.20×, incl. Wet/Rain)"] --> Frost["Frostbite Debuff\n(+12% Boss / +15% Normal)"]
+  Frost --> Crit["Stagger Crit 2.2×\n(Replaces vanilla crit)"]
+          </pre>
+        </article>
+
+        <article class="card diagram-card">
+          <h3>5. Five Status Effects Lifecycle</h3>
+          <pre class="mermaid">
+flowchart TD
+  Hit["Status Hit\n(ARC boosts buildup up to +60%)"] --> Check{"Immune or same\nDoT already active?"}
+  Check -->|Yes| Skip["Ignore Buildup"]
+  Check -->|No| Bar["Fill Buildup Bar\n(Boss threshold +35% per proc, max 3×)"]
+  Bar --> Decay["After 5–7s idle:\nDecays 6–12%/s"]
+  Bar -->|100% Full| Proc{"Status Type"}
+  Proc -->|Bleed| B["Instant Burst:\n8% normal · min(4%, 400/1200/2500) boss"]
+  Proc -->|Frostbite| F["Burst + 10s Debuff:\n6% (+15%) normal · min(3%, 300/900/1800) (+12%) boss"]
+  Proc -->|Poison| P["12s Shared DoT:\n1.2%/s normal · min(0.4%/s, 40/120/250) boss"]
+  Proc -->|Scarlet Rot| R["15s Shared DoT:\n2.5%/s normal · min(0.75%/s, 70/200/420) boss"]
+  Proc -->|Madness| M["Player: 10% HP, -30% MP, stun, 4s immune\nHumanoid Boss: min(3.5%, 350/1000/2000) + 25 Poise"]
+  F -.->|Direct Fire Hit| ResetF["Clears Frostbite to re-proc\n(Threshold ramp remains)"]
+          </pre>
+        </article>
+      </div>
+    </section>
+
     <!-- ROADMAP -->
     <section id="roadmap" class="wiki-section" data-keywords="roadmap planned content expansion phases">
       <h2>Planned Content Phases</h2>
@@ -393,6 +484,7 @@
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

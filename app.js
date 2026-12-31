@@ -136,3 +136,27 @@ if (wetToggle && resistSelect) {
   resistSelect.addEventListener("change", updateElements);
   updateElements();
 }
+
+// Render Mermaid mechanics diagrams in matching dark-fantasy palette
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    securityLevel: "loose",
+    flowchart: { curve: "basis", htmlLabels: true },
+    themeVariables: {
+      darkMode: true,
+      background: "#0c0c0f",
+      primaryColor: "#1b1b22",
+      primaryTextColor: "#e8e0cf",
+      primaryBorderColor: "#c9a45c",
+      secondaryColor: "#141419",
+      secondaryBorderColor: "#8a6e39",
+      tertiaryColor: "#141419",
+      lineColor: "#a8915c",
+      edgeLabelBackground: "#141419",
+      fontFamily: "Inter, system-ui, sans-serif",
+      fontSize: "13px"
+    }
+  });
+}
