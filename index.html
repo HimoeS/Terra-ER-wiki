@@ -39,6 +39,7 @@
       <a href="#elements" class="nav-link">5 Elements</a>
       <a href="#world" class="nav-link">World & Sites of Grace</a>
       <a href="#acts" class="nav-link">Act 1-3 Progression</a>
+      <a href="#enemies" class="nav-link">Enemies &amp; Bosses</a>
       <a href="#multiplayer" class="nav-link">Co-op Rules</a>
       <a href="#diagrams" class="nav-link">Visual Diagrams</a>
     </nav>
@@ -106,7 +107,7 @@
                 <tr><td><strong>Core Project & Co-op Framework</strong></td><td>Keybinds, formulas, world progression & multiplayer sync foundation</td><td><span class="status-pill done">Done</span></td></tr>
                 <tr><td><strong>Dodge Roll & Mana-on-Hit</strong></td><td>20-tick roll (16t i-frames), boss mana regen lock, 25/14 MP/s cap, Longsword + Margit prototype</td><td><span class="status-pill done">Done</span></td></tr>
                 <tr><td><strong>Stance Break, Greatsword, Uchigatana & Flasks</strong></td><td>Boss stagger bar, 2.2× Crit, Bleed prototype, Crimson & Cerulean Flasks</td><td><span class="status-pill done">Done</span></td></tr>
-                <tr><td><strong>8 Stats, Runes &amp; Level-Up Menu</strong></td><td><code>STR/DEX/INT/FAI/ARC</code> + planned <code>END</code> (Stamina) &amp; support <code>VIG/MND</code>, rune drops on kill, drop/recover on death</td><td><span class="status-pill done">Done</span></td></tr>
+                <tr><td><strong>5 Damage Stats, Runes &amp; Level-Up Menu</strong></td><td><code>STR/DEX/INT/FAI/ARC</code>, rune drops on kill, drop/recover on death</td><td><span class="status-pill done">Done</span></td></tr>
                 <tr><td><strong>Vanilla Weapon Auto-Scaling & Balance</strong></td><td>Auto-scaling (E → B) for vanilla weapons, Ranged falloff, Summon active rules</td><td><span class="status-pill done">Done</span></td></tr>
                 <tr><td><strong>Full 4-Move Margit Prototype</strong></td><td>Delayed slam, dagger throw, hammer smash, close combo + full playtest</td><td><span class="status-pill done">Done</span></td></tr>
               </tbody>
@@ -125,7 +126,7 @@
                 <tr><th>Feature</th><th>Details</th><th>Status</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>1. Core Systems</strong></td><td>World creation lock (Large + Crimson), 8 stats (VIG/MND/END), Sekiro Deflect (RMB, boss-only), Perilous/Grab/Riposte, full 5 Status Effects &amp; 5 Elements</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>1. Core Systems</strong></td><td>World creation lock (Large + Crimson), 8 stats (VIG/MND/END, M1.2 playtest pending), Sekiro Deflect (RMB, boss-only), Perilous/Grab/Riposte, full 5 Status Effects &amp; 5 Elements</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
                 <tr><td><strong>2. Progression &amp; Loot Economy</strong></td><td>Sites of Grace &amp; Town NPCs (Melina, Hewg, Enia), Boss Stones (+1..+10), Bell Bearings, Boss Cores, Goblin Tinkerer rerolls, Flask Seed/Tear caps</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
                 <tr><td><strong>3. Worldgen &amp; Structures (One Zone at a Time)</strong></td><td>Lock full footprint, visuals &amp; 10-state boss animations per zone before moving to the next: Stormveil Castle -> Limgrave / Catacombs -> Raya Lucaria -> Caelid / Radahn</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
                 <tr><td><strong>4. Act 1 Bosses &amp; Biomes</strong></td><td>Tree Sentinel, Margit, Crucible Knight, Godrick, Rennala &amp; Starscourge Radahn (Nokron crater); 7 themed biomes (Forest, Desert, Jungle, Crimson, Ocean, Dungeon, Granite)</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
@@ -202,13 +203,13 @@
 
       <div class="card-grid cols-3">
         <div class="card">
-          <div class="card-kicker">Dodge Roll (Left Alt)</div>
+          <div class="card-kicker">Dodge Roll (Left Shift)</div>
           <div class="big-num">16 / 20 <span class="unit">ticks</span></div>
           <p>The first <code>16 ticks</code> (0.27s) grant full immunity to both projectiles and contact damage. Costs <code>18 Stamina</code>; base cooldown is <code>54t</code> (0.90s), reduced up to <code>20%</code> by DEX (min <code>43t</code>).</p>
         </div>
         <div class="card">
           <div class="card-kicker">Deflect &amp; Block (Right-Click · Boss Only)</div>
-          <div class="big-num">10-12 <span class="unit">ticks</span></div>
+          <div class="big-num">12 <span class="unit">ticks</span></div>
           <p>Active during Boss fights (<code>160 tiles</code>); outside boss fights, Right-Click behaves normally for chests, NPCs &amp; Graces. Perfect Deflect costs <code>6 Stamina</code> (never guard-breaks) and rewards bonus Stance damage. Red <strong>Perilous</strong> attacks must be dodged. <strong>Light Attacks cost 0 Stamina.</strong></p>
         </div>
         <div class="card">
@@ -249,7 +250,7 @@
 
     <section id="stats" class="wiki-section" data-tags="stats" data-keywords="stats vig mnd end str dex int fai arc soft cap scaling calculator rune level goblin reroll">
       <h2>8 Build Stats &amp; Scaling / Rune Calculator <span class="badge">Stats</span></h2>
-      <p class="section-desc">5 damage stats (<code>STR/DEX/INT/FAI/ARC</code>) plus planned <code>END</code> (Stamina for Dodge &amp; Deflect) and support <code>VIG/MND</code> (bonus HP/MP capped at <code>36%</code> base HP up to <code>+180</code> / <code>60%</code> base MP up to <code>+120</code>, plus mild Flask potency). Soft-cap curve: <strong>40</strong> (60%), <strong>60</strong> (85%), Hard Cap <strong>99</strong> (100%).</p>
+      <p class="section-desc">5 damage stats (<code>STR/DEX/INT/FAI/ARC</code>) plus <code>END</code> (Stamina for Dodge &amp; Deflect) and support <code>VIG/MND</code> (bonus HP/MP capped at <code>36%</code> base HP up to <code>+180</code> / <code>60%</code> base MP up to <code>+120</code>, plus mild Flask potency). Soft-cap curve: <strong>40</strong> (60%), <strong>60</strong> (85%), Hard Cap <strong>99</strong> (100%).</p>
 
       <div class="calc-grid">
         <div class="card">
@@ -489,6 +490,7 @@
           <tbody>
             <tr><td><strong>Stats, Runes & Flasks</strong></td><td>Tracked individually per player; boss kills grant Runes fairly to everyone involved.</td></tr>
             <tr><td><strong>Dodge Roll</strong></td><td>Each player manages their own i-frames and cooldown; teammates see your dodge roll visuals.</td></tr>
+            <tr><td><strong>Deflect</strong></td><td>Each player prevents damage individually. The server validates the incoming attack before awarding shared Stance damage.</td></tr>
             <tr><td><strong>Boss Stance Break</strong></td><td>Shared boss stance bar; only one player can claim the <code>2.2×</code> critical strike per stagger.</td></tr>
             <tr><td><strong>Status Effects</strong></td><td>Buildup is shared; Poison and Scarlet Rot do not multiply per player.</td></tr>
             <tr><td><strong>Dungeons & Graces</strong></td><td>World checkpoints and cleared Side Dungeons unlock for the entire server.</td></tr>
@@ -545,7 +547,7 @@ flowchart LR
   Boss["Boss Fight<br/>(&le; 160 tiles)"] --> NoRegen["Mana Regen Off"]
   NoRegen --> Action{"Action"}
   Action -->|"Dodge · Alt"| Roll["20t Roll<br/>(54t &rarr; 43t DEX)"] --> IFrame["16t i-Frames<br/>(No Contact DMG)"]
-  Action -->|"Deflect · RMB"| Def["10-12t Window<br/>(Boss Only · +Stance)"] --> Red["Red Perilous:<br/>Must Dodge"]
+  Action -->|"Deflect · RMB"| Def["12t Window, 6 Stamina<br/>(Boss Only · +Stance)"] --> Red["Red Perilous:<br/>Must Dodge"]
   Action -->|"Hit · 0 Sta"| Hit["Mana-on-Hit<br/>(Scales w/ speed)"] --> Cap["1s Cap:<br/>25 Melee / 14 Ranged"]
   Action -->|"Flask"| Flask["Crimson / Cerulean<br/>(0.5s sip · 4s CD)"]
           </pre>
@@ -603,7 +605,163 @@ flowchart LR
         </article>
       </div>
     </section>
+
+    <!-- ENEMIES & BOSSES -->
+    <section id="enemies" class="wiki-section" data-keywords="enemies bosses margit fell omen animation idle jump stab sprite">
+      <div class="section-head">
+        <h2>Enemies &amp; Bosses</h2>
+        <p>Live sprite &amp; animation previews for confirmed enemies and bosses. New animations are added here as each move is completed.</p>
+      </div>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div>
+            <div class="card-kicker">Boss · Act 1 (Pre-Hardmode)</div>
+            <h3 style="margin:4px 0 0;">Margit, the Fell Omen</h3>
+          </div>
+          <span class="badge wip">Animations In Progress</span>
+        </div>
+
+        <p style="margin-bottom:14px;">
+          Guardian at the approach to Stormveil Castle. Uses heavy delayed staff strikes, quick golden daggers, and aerial plunging attacks.
+        </p>
+
+        <div style="background:#0f0f12;border:1px solid #3f3f46;border-radius:10px;padding:14px;">
+          <div style="position:relative;width:100%;max-width:760px;height:360px;margin:0 auto;background:#ffffff;border:2px solid #c9a24b;border-radius:8px;overflow:hidden;" id="margitStage">
+            <svg id="margitArcSvg" viewBox="0 0 760 360" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+              <polyline points="85,346 145,346 210,130 565,346 665,346" fill="none" stroke="rgba(220,38,38,0.45)" stroke-width="2.5" stroke-dasharray="6,6"/>
+            </svg>
+            <img id="margitSprite" src="assets/enemies/margit/idle/frame_0.png" alt="Margit animation preview" style="position:absolute;left:0;bottom:0;height:185px;width:auto;image-rendering:pixelated;display:block;transform-origin:bottom center;" />
+            <div style="position:absolute;left:0;right:0;bottom:14px;height:2px;background:rgba(220,38,38,0.65);pointer-events:none;"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:12px;">
+            <button type="button" id="margitJumpBtn" style="background:#c9a24b;color:#0f0f12;border:none;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;">Play Jump Stab</button>
+            <button type="button" id="margitLoopBtn" style="background:#27272a;color:#f4f4f5;border:1px solid #52525b;padding:7px 12px;border-radius:6px;cursor:pointer;">Loop: Off</button>
+            <label style="font-size:13px;color:#d4d4d8;">Speed: <input type="range" id="margitSpeed" min="0.2" max="2.0" step="0.1" value="0.5" style="vertical-align:middle;" /> <span id="margitSpeedVal">0.5x</span></label>
+            <button type="button" id="margitArcBtn" style="background:#27272a;color:#f4f4f5;border:1px solid #52525b;padding:7px 12px;border-radius:6px;cursor:pointer;">Toggle Trajectory</button>
+            <button type="button" id="margitBgBtn" style="background:#27272a;color:#f4f4f5;border:1px solid #52525b;padding:7px 12px;border-radius:6px;cursor:pointer;">Toggle Background</button>
+          </div>
+
+          <div style="text-align:center;color:#a1a1aa;font-size:13px;margin-top:8px;">
+            State: <strong id="margitStatus" style="color:#f4f4f5;">Idle (1/6)</strong>
+          </div>
+        </div>
+
+        <table class="data-table" style="margin-top:16px;">
+          <thead>
+            <tr>
+              <th>Animation</th>
+              <th>Frames</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Idle (Breathing &amp; Cloak/Tail Sway)</strong></td>
+              <td>6 frames</td>
+              <td><span class="badge done">Done</span></td>
+            </tr>
+            <tr>
+              <td><strong>Jump Stab (Plunging Staff Strike)</strong></td>
+              <td>6 frames (default 0.5x speed)</td>
+              <td><span class="badge done">Done</span></td>
+            </tr>
+            <tr>
+              <td><strong>Walk / Jump Back / Dagger Toss / Hammer / Sword</strong></td>
+              <td>Planned</td>
+              <td><span class="badge soon">Coming Soon</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      const sprite = document.getElementById('margitSprite');
+      if (!sprite) return;
+      const statusEl = document.getElementById('margitStatus');
+      const speedInput = document.getElementById('margitSpeed');
+      const speedVal = document.getElementById('margitSpeedVal');
+      const arcSvg = document.getElementById('margitArcSvg');
+      const stage = document.getElementById('margitStage');
+      const jumpBtn = document.getElementById('margitJumpBtn');
+      const loopBtn = document.getElementById('margitLoopBtn');
+      const arcBtn = document.getElementById('margitArcBtn');
+      const bgBtn = document.getElementById('margitBgBtn');
+
+      const idleFrames = [0,1,2,3,4,5].map(i => 'assets/enemies/margit/idle/frame_' + i + '.png');
+      // Straight diagonal line F3(130, -216) -> F4(307.5, -115) -> F5(485, -14)
+      const jumpTimeline = [
+        { src: 'assets/enemies/margit/jump_stab/frame_0.png', x: 20,    y: -14,  ms: 230, ease: 'ease-out',                    label: 'Jump Stab F1 - Crouch' },
+        { src: 'assets/enemies/margit/jump_stab/frame_1.png', x: 75,    y: -14,  ms: 300, ease: 'ease-in-out',                 label: 'Jump Stab F2 - Deep Charge' },
+        { src: 'assets/enemies/margit/jump_stab/frame_2.png', x: 130,   y: -216, ms: 280, ease: 'cubic-bezier(0.2,0.8,0.2,1)', label: 'Jump Stab F3 - Peak Launch' },
+        { src: 'assets/enemies/margit/jump_stab/frame_2.png', x: 130,   y: -216, ms: 240, ease: 'linear',                      label: 'Jump Stab F3 - Hang Time' },
+        { src: 'assets/enemies/margit/jump_stab/frame_3.png', x: 307.5, y: -115, ms: 95,  ease: 'cubic-bezier(0.4,0,1,1)',     label: 'Jump Stab F4 - Plunging Thrust' },
+        { src: 'assets/enemies/margit/jump_stab/frame_4.png', x: 485,   y: -14,  ms: 95,  ease: 'linear',                      label: 'Jump Stab F5 - Impact Stab' },
+        { src: 'assets/enemies/margit/jump_stab/frame_4.png', x: 485,   y: -14,  ms: 210, ease: 'linear',                      label: 'Jump Stab F5 - Hold Impact' },
+        { src: 'assets/enemies/margit/jump_stab/frame_5.png', x: 585,   y: -14,  ms: 340, ease: 'ease-out',                    label: 'Jump Stab F6 - Recovery to Idle' }
+      ];
+
+      let mode = 'idle', idleIdx = 0, atkIdx = 0, loopAttack = false, speed = 0.5, timer = null, dark = false;
+      function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+
+      function stepIdle() {
+        mode = 'idle';
+        sprite.src = idleFrames[idleIdx % idleFrames.length];
+        sprite.style.transition = 'none';
+        sprite.style.transform = 'translate(20px, -14px)';
+        statusEl.textContent = 'Idle (' + ((idleIdx % 6) + 1) + '/6)';
+        idleIdx++;
+        clearTimer();
+        timer = setTimeout(function () {
+          if (loopAttack) startAttack();
+          else stepIdle();
+        }, Math.round(165 / speed));
+      }
+
+      function stepAttack() {
+        if (atkIdx >= jumpTimeline.length) {
+          idleIdx = 0;
+          if (loopAttack) startAttack();
+          else stepIdle();
+          return;
+        }
+        const s = jumpTimeline[atkIdx];
+        sprite.src = s.src;
+        sprite.style.transition = 'transform ' + Math.round(s.ms / speed) + 'ms ' + s.ease;
+        sprite.style.transform = 'translate(' + s.x + 'px, ' + s.y + 'px)';
+        statusEl.textContent = s.label;
+        atkIdx++;
+        clearTimer();
+        timer = setTimeout(stepAttack, Math.round(s.ms / speed));
+      }
+
+      function startAttack() {
+        clearTimer();
+        mode = 'attack';
+        atkIdx = 0;
+        stepAttack();
+      }
+
+      jumpBtn.onclick = function () { if (mode === 'idle') startAttack(); };
+      loopBtn.onclick = function () {
+        loopAttack = !loopAttack;
+        loopBtn.textContent = 'Loop: ' + (loopAttack ? 'On' : 'Off');
+        if (loopAttack && mode === 'idle') startAttack();
+      };
+      speedInput.oninput = function () {
+        speed = Number(speedInput.value);
+        speedVal.textContent = speed.toFixed(1) + 'x';
+      };
+      arcBtn.onclick = function () { arcSvg.style.display = arcSvg.style.display === 'none' ? 'block' : 'none'; };
+      bgBtn.onclick = function () { dark = !dark; stage.style.background = dark ? '#27272a' : '#ffffff'; };
+
+      stepIdle();
+    })();
+  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script src="app.js"></script>
