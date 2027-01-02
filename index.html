@@ -634,7 +634,7 @@ flowchart LR
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:12px;">
             <button type="button" id="margitJumpBtn" style="background:#c9a24b;color:#0f0f12;border:none;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;">Play Jump Stab</button>
             <button type="button" id="margitLoopBtn" style="background:#27272a;color:#f4f4f5;border:1px solid #52525b;padding:7px 12px;border-radius:6px;cursor:pointer;">Loop: Off</button>
-            <label style="font-size:13px;color:#d4d4d8;">Speed: <input type="range" id="margitSpeed" min="0.2" max="2.0" step="0.1" value="0.5" style="vertical-align:middle;" /> <span id="margitSpeedVal">0.5x</span></label>
+            <label style="font-size:13px;color:#d4d4d8;">Speed: <input type="range" id="margitSpeed" min="0.4" max="2.5" step="0.1" value="1.0" style="vertical-align:middle;" /> <span id="margitSpeedVal">1.0x</span></label>
           </div>
 
           <div style="text-align:center;color:#a1a1aa;font-size:13px;margin-top:8px;">
@@ -658,7 +658,7 @@ flowchart LR
             </tr>
             <tr>
               <td><strong>Jump Stab (Plunging Staff Strike)</strong></td>
-              <td>6 frames (default 0.5x speed)</td>
+              <td>6 frames (default 1.0x tuned timing)</td>
               <td><span class="badge done">Done</span></td>
             </tr>
             <tr>
@@ -685,19 +685,20 @@ flowchart LR
       const loopBtn = document.getElementById('margitLoopBtn');
 
       const idleFrames = [0,1,2,3,4,5].map(i => 'assets/enemies/margit/idle/frame_' + i + '.png');
-      // Straight diagonal line F3(130, -216) -> F4(307.5, -115) -> F5(485, -14)
+      // Baked timing as 1.0x default:
+      // F1->F3 = 0.2x old speed (x5 ms), F3->F5 = 0.5x old speed (x2 ms), F5->F6 = 0.3x old speed (x3.33 ms)
       const jumpTimeline = [
-        { src: 'assets/enemies/margit/jump_stab/frame_0.png', x: 20,    y: -14,  ms: 230, ease: 'ease-out',                    label: 'Jump Stab F1 - Crouch' },
-        { src: 'assets/enemies/margit/jump_stab/frame_1.png', x: 75,    y: -14,  ms: 300, ease: 'ease-in-out',                 label: 'Jump Stab F2 - Deep Charge' },
-        { src: 'assets/enemies/margit/jump_stab/frame_2.png', x: 130,   y: -216, ms: 280, ease: 'cubic-bezier(0.2,0.8,0.2,1)', label: 'Jump Stab F3 - Peak Launch' },
-        { src: 'assets/enemies/margit/jump_stab/frame_2.png', x: 130,   y: -216, ms: 240, ease: 'linear',                      label: 'Jump Stab F3 - Hang Time' },
-        { src: 'assets/enemies/margit/jump_stab/frame_3.png', x: 307.5, y: -115, ms: 95,  ease: 'cubic-bezier(0.4,0,1,1)',     label: 'Jump Stab F4 - Plunging Thrust' },
-        { src: 'assets/enemies/margit/jump_stab/frame_4.png', x: 485,   y: -14,  ms: 95,  ease: 'linear',                      label: 'Jump Stab F5 - Impact Stab' },
-        { src: 'assets/enemies/margit/jump_stab/frame_4.png', x: 485,   y: -14,  ms: 210, ease: 'linear',                      label: 'Jump Stab F5 - Hold Impact' },
-        { src: 'assets/enemies/margit/jump_stab/frame_5.png', x: 585,   y: -14,  ms: 340, ease: 'ease-out',                    label: 'Jump Stab F6 - Recovery to Idle' }
+        { src: 'assets/enemies/margit/jump_stab/frame_0.png', x: 20,    y: -14,  ms: 1150, ease: 'ease-out',                    label: 'Jump Stab F1 - Crouch' },
+        { src: 'assets/enemies/margit/jump_stab/frame_1.png', x: 75,    y: -14,  ms: 1500, ease: 'ease-in-out',                 label: 'Jump Stab F2 - Deep Charge' },
+        { src: 'assets/enemies/margit/jump_stab/frame_2.png', x: 130,   y: -216, ms: 1400, ease: 'cubic-bezier(0.2,0.8,0.2,1)', label: 'Jump Stab F3 - Peak Launch' },
+        { src: 'assets/enemies/margit/jump_stab/frame_2.png', x: 130,   y: -216, ms: 480,  ease: 'linear',                      label: 'Jump Stab F3 - Hang Time' },
+        { src: 'assets/enemies/margit/jump_stab/frame_3.png', x: 307.5, y: -115, ms: 190,  ease: 'cubic-bezier(0.4,0,1,1)',     label: 'Jump Stab F4 - Plunging Thrust' },
+        { src: 'assets/enemies/margit/jump_stab/frame_4.png', x: 485,   y: -14,  ms: 190,  ease: 'linear',                      label: 'Jump Stab F5 - Impact Stab' },
+        { src: 'assets/enemies/margit/jump_stab/frame_4.png', x: 485,   y: -14,  ms: 700,  ease: 'linear',                      label: 'Jump Stab F5 - Hold Impact' },
+        { src: 'assets/enemies/margit/jump_stab/frame_5.png', x: 585,   y: -14,  ms: 1130, ease: 'ease-out',                    label: 'Jump Stab F6 - Recovery to Idle' }
       ];
 
-      let mode = 'idle', idleIdx = 0, atkIdx = 0, loopAttack = false, speed = 0.5, timer = null, dark = false;
+      let mode = 'idle', idleIdx = 0, atkIdx = 0, loopAttack = false, speed = 1.0, timer = null, dark = false;
       function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
 
       function stepIdle() {
@@ -711,7 +712,7 @@ flowchart LR
         timer = setTimeout(function () {
           if (loopAttack) startAttack();
           else stepIdle();
-        }, Math.round(165 / speed));
+        }, Math.round(550 / speed));
       }
 
       function stepAttack() {
