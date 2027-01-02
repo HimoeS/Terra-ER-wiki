@@ -127,7 +127,7 @@
               </thead>
               <tbody>
                 <tr><td><strong>1. Core Systems</strong></td><td>World creation lock (Large + Crimson), 8 stats (VIG/MND/END, M1.2 playtest pending), Sekiro Deflect (RMB, boss-only), Perilous/Grab/Riposte, full 5 Status Effects &amp; 5 Elements</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
-                <tr><td><strong>2. Progression &amp; Loot Economy</strong></td><td>Sites of Grace &amp; Town NPCs (Melina, Hewg, Enia), Boss Stones (+1..+10), Bell Bearings, Boss Cores, Goblin Tinkerer rerolls, Flask Seed/Tear caps</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
+                <tr><td><strong>2. Progression &amp; Loot Economy</strong></td><td>Sites of Grace &amp; Town NPCs (Melina, Hewg, Enia), Boss Stones (+1..+10), Bell Bearings, Boss Cores, Goblin Tinkerer rerolls (Pre-HM 1 positive passive, HM upgrade 2 positive + 1 negative, max +15% active-only; Talisman 1 bonus passive; random scaling; vanilla reforge uses Runes), Flask Seed/Tear caps</td><td><span class="status-pill wip">In Progress</span></td></tr>
                 <tr><td><strong>3. Worldgen &amp; Structures (One Zone at a Time)</strong></td><td>Lock full footprint, visuals &amp; 10-state boss animations per zone before moving to the next: Stormveil Castle -> Limgrave / Catacombs -> Raya Lucaria -> Caelid / Radahn</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
                 <tr><td><strong>4. Act 1 Bosses &amp; Biomes</strong></td><td>Tree Sentinel, Margit, Crucible Knight, Godrick, Rennala &amp; Starscourge Radahn (Nokron crater); 7 themed biomes (Forest, Desert, Jungle, Crimson, Ocean, Dungeon, Granite)</td><td><span class="status-pill soon">Coming Soon</span></td></tr>
               </tbody>
@@ -490,7 +490,8 @@
           <tbody>
             <tr><td><strong>Stats, Runes & Flasks</strong></td><td>Tracked individually per player; boss kills grant Runes fairly to everyone involved.</td></tr>
             <tr><td><strong>Dodge Roll</strong></td><td>Each player manages their own i-frames and cooldown; teammates see your dodge roll visuals.</td></tr>
-            <tr><td><strong>Deflect</strong></td><td>Each player prevents damage individually. The server validates the incoming attack before awarding shared Stance damage.</td></tr>
+            <tr><td><strong>Deflect</strong></td><td>Each player prevents damage individually. The server awards shared Stance damage only once per Slam, while the boss can deal contact damage.</td></tr>
+            <tr><td><strong>Stamina</strong></td><td>The server sends your current Stamina and regeneration timing after each Dodge, Deflect or Block request, including rejected attempts.</td></tr>
             <tr><td><strong>Boss Stance Break</strong></td><td>Shared boss stance bar; only one player can claim the <code>2.2×</code> critical strike per stagger.</td></tr>
             <tr><td><strong>Status Effects</strong></td><td>Buildup is shared; Poison and Scarlet Rot do not multiply per player.</td></tr>
             <tr><td><strong>Dungeons & Graces</strong></td><td>World checkpoints and cleared Side Dungeons unlock for the entire server.</td></tr>
@@ -601,6 +602,26 @@ flowchart LR
   Proc -->|Scarlet Rot| R["15s DoT<br/>(2.5% / 0.75%)"]
   Proc -->|Madness| M["Confusion on Player<br/>(Boss immune · 4s imm.)"]
   F -.->|Direct Fire| ResetF["Clear &amp; Re-proc<br/>(Keeps ramp)"]
+          </pre>
+        </article>
+
+        <article class="card diagram-card">
+          <h3>6. Weapon Upgrades &amp; Goblin Reroll</h3>
+          <pre class="mermaid">
+flowchart LR
+  Item["Gear"] --> Kind{"Type"}
+  Kind -->|Mod Weapon| Hewg["Hewg: +1 to +10<br/>(Act caps: +4 / +8 / +10)"]
+  Kind -->|Mod Weapon| Scale["Random Scaling ±1<br/>(B- / B / B+)"]
+  Kind -->|Mod Weapon| Pass{"Weapon Passives<br/>(Active weapon only)"}
+  Pass -->|Pre-HM| P1["1 positive line<br/>(Max +15%)"]
+  Pass -->|HM Upgrade| P2["2 positive + 1 negative<br/>(Max +15%)"]
+  Kind -->|Talisman| Tal["1 bonus passive<br/>(4 slots = 4 lines)"]
+  Kind -->|Vanilla| Van["Vanilla Prefix<br/>(Reforged with Runes)"]
+  Scale --> Goblin["Goblin Tinkerer<br/>(Runes + materials · lock 1 line)"]
+  P1 --> Goblin
+  P2 --> Goblin
+  Tal --> Goblin
+  Van --> Goblin
           </pre>
         </article>
       </div>
